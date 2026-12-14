@@ -2,6 +2,10 @@ name: Website
 
 # Publishes site/ to GitHub Pages: https://m4tdoa.github.io/LeonidaEditor/
 # One-time setup: Settings > Pages > Source: GitHub Actions.
+#
+# Two jobs, like GitHub's own Pages template: deploying in the same job right after the upload
+# sometimes failed with "No artifacts named github-pages were found" because the upload wasn't
+# listed yet.
 on:
   push:
     branches: [main]
@@ -16,17 +20,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
-      actions: read      # let deploy-pages find the uploaded site in this run
-      pages: write       # publish the site
-      id-token: write    # prove the upload came from this workflow
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,5 +30,18 @@ jobs:
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
         with:
           path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read      # find the site uploaded by the build job
+      pages: write       # publish it
+      id-token: write    # prove the upload came from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
