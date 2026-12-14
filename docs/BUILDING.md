@@ -88,6 +88,6 @@ workflow then signs `LeonidaEditor.exe` and the installer.
 
 1. Update `<Version>` in `Directory.Build.props` and the top of `CHANGELOG.md`; commit to `main`.
 2. Wait for the **Build** check on `main` to pass.
-3. Start the release: **Actions → Release → Run workflow**, type the version (`0.2.0`). Or push a tag `v0.2.0`.
+3. Start the release: **Actions → Release → Run workflow**, type the version (`0.2.0`). Publishing the draft creates the tag; pushing a tag yourself does nothing.
 4. The workflow builds, signs (if set up), attests (public repositories only) and creates a **draft** release with the tag.
 5. Test the draft's installer on a clean Windows PC, go through the checklist in [LEGAL.md](LEGAL.md), section 9, then publish.
