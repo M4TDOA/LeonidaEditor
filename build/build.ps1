@@ -58,7 +58,7 @@ Write-Host "Engine $engineVersion ($engineCommit)"
 # ---------------------------------------------------------------- tests
 if (-not $SkipTests) {
     Step 'Running tests'
-    dotnet test (Join-Path $Root 'tests/LeonidaEditor.Core.Tests') -c $Configuration
+    dotnet test --project (Join-Path $Root 'tests/LeonidaEditor.Core.Tests') -c $Configuration
     if ($LASTEXITCODE) { throw 'Tests failed.' }
 }
 
