@@ -29,3 +29,13 @@ LeonidaEditor-data/
 **/xbox-cloud/
 **/xbox/keys.json
 *.log
+
+# Never commit console or account data, even by accident
+engine-data/
+keys.json
+*cookies*
+Login Data*
+*.pfx
+*.p12
+.env
+SARC*
