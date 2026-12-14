@@ -7,14 +7,14 @@ This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License version 3. It is distributed
 WITHOUT ANY WARRANTY. See LICENSE.
 
-## Save Garage
+## The save engine
 
 Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 
-Leonida Editor is a modified version of Save Garage and not the official Save
-Garage. NotHGM doesn't make, check or support it.
+Leonida Editor is a modified version and not the official one. NotHGM doesn't
+make, check or support it.
 
-Save Garage is Copyright (C) 2026 NotHGM, under the GNU GPL version 3 with
+The engine is Copyright (C) 2026 NotHGM, under the GNU GPL version 3 with
 additional terms under section 7. Its NOTICE file, with those terms, is kept
 unchanged in `engine/NOTICE` and ships with every build. Anyone who conveys
 Leonida Editor must keep it. See docs/LEGAL.md, section 2.
@@ -24,13 +24,11 @@ engine reads). At build time, tools/brand_engine.py changes the name the PS5
 transfer announces to "Leonida Editor"; engine/MODIFIED.md in every build lists
 the change and the date.
 
-Support Save Garage's author: https://savegarage.dev/support
-
 ## Bundled software
 
 | Component | Licence | Where |
 |---|---|---|
-| Save Garage engine, by NotHGM and contributors | GPL-3.0 | `engine/` (git submodule of https://github.com/NotHGM/save-garage). Its own NOTICE and CREDITS.md list the work it builds on. |
+| Save engine, by NotHGM and contributors | GPL-3.0 with section 7 terms | `engine/` (git submodule). Its own NOTICE and CREDITS.md list the work it builds on. |
 | CPython embeddable distribution | PSF License | `python/` in release builds |
 | cryptography | Apache-2.0 or BSD-3-Clause | `python/Lib/site-packages` |
 | cffi | MIT | `python/Lib/site-packages` |
@@ -46,4 +44,4 @@ GTA VI and Grand Theft Auto are trademarks of Take-Two Interactive. PlayStation
 and PS5 are trademarks of Sony Interactive Entertainment. Xbox is a trademark
 of Microsoft. Leonida is the fictional state where GTA VI is set. These names are used only to say what
 Leonida Editor works with.
-Leonida Editor is not endorsed by any of them, or by NotHGM or GarlicSaves.
+Leonida Editor is not endorsed by any of them, or by the engine's authors or GarlicSaves.

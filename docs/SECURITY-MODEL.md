@@ -16,7 +16,7 @@ measure below says what it protects against.
 
 ## The engine process
 
-`LeonidaEditor.Core/Engine/EngineHost.cs` starts the Save Garage engine with:
+`LeonidaEditor.Core/Engine/EngineHost.cs` starts the bundled save engine with:
 
 | Measure | Against |
 |---|---|
@@ -25,7 +25,7 @@ measure below says what it protects against.
 | `-E -s` and a cleaned environment (`PYTHONPATH`, `PYTHONHOME`, `PYTHONSTARTUP` … and the engine's own debug variables removed) | Code being loaded from outside the install through environment variables or user site-packages. |
 | Job object with *kill on job close*, plus the engine's stdin lifeline | Engine, curl or PowerShell helpers left running after a crash or force-quit. |
 | Engine auto-update turned off | The engine replacing its own files; Leonida Editor updates it by shipping a reviewed release. |
-| No `build.json` and no `relay.token` shipped | The engine treating the install as an official Save Garage build. |
+| No `build.json` and no `relay.token` shipped | The engine treating the install as an official upstream build. |
 | HttpClient with no proxy, no redirects, no cookies | Requests or the token leaving loopback. |
 | Engine log scrubbed of the token | The token leaking through log files people attach to bug reports. |
 
@@ -52,3 +52,14 @@ https sites (`ExternalLinks`: GitHub, GarlicSaves, Xbox and Microsoft support, t
 - What GarlicSaves and Microsoft do with what's sent to them. The README says what leaves the PC.
 - Bugs in the engine's save editing. Backups are made first, and edits the engine marks experimental can break a save.
 - A PC that's already compromised.
+
+## Updates and diagnostics
+
+| Measure | Against |
+|---|---|
+| The update check is one GET to GitHub's public releases API, with no identifier; it can be turned off | Tracking through update requests. |
+| A newer version is only announced; the app opens its GitHub page and never downloads or runs anything itself | A hijacked update channel installing code. Links outside this repository's releases are ignored. |
+| Copy diagnostics removes IP addresses, e-mail addresses, long account numbers (XUIDs), tokens, keys and the Windows user name before anything reaches the clipboard | Personal details leaking in bug reports. |
+| Dependabot watches NuGet packages, GitHub Actions and the engine submodule weekly | Running with known-vulnerable or outdated dependencies. |
+| Every CI build starts the real app and opens every page in light and dark themes (`--smoke`) | Shipping a build that crashes on start or on a page. |
+| Codacy/Semgrep security scan config in `.codacy/`; reviewed exceptions are marked `nosemgrep` with the reason | Injection and unsafe-API mistakes. |

@@ -5,6 +5,7 @@ using System.Text.Json.Nodes;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
+using LeonidaEditor.Core;
 using LeonidaEditor.Core.Engine;
 using LeonidaEditor.Services;
 
@@ -319,6 +320,39 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
     public string AppVersion => EngineSession.AppVersion;
 
     private bool _experimental = LeonidaEditor.Core.AppSettings.Load().Experimental;
+    private AvailableUpdate? _update;
+
+    /// <summary>A newer published release, found by the start-up check (Settings → Check for updates).</summary>
+    public AvailableUpdate? Update
+    {
+        get => _update;
+        private set => SetProperty(ref _update, value);
+    }
+
+    /// <summary>One request to GitHub's public API; silent when offline or when nothing is newer.</summary>
+    private async Task CheckForUpdateAsync()
+    {
+        if (!LeonidaEditor.Core.AppSettings.Load().CheckForUpdates)
+        {
+            return;
+        }
+        try
+        {
+            using var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("LeonidaEditor/" + EngineSession.AppVersion.Split('+')[0]);
+            http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+            var json = System.Text.Json.Nodes.JsonNode.Parse(await http.GetStringAsync(UpdateCheck.LatestUrl));
+            Update = UpdateCheck.Newer(json, EngineSession.AppVersion);
+            if (Update is { } u)
+            {
+                Show($"Leonida Editor {u.Version} is out. Get it from Settings.");
+            }
+        }
+        catch (Exception e) when (e is System.Net.Http.HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+        {
+            // offline or GitHub busy: try again next start
+        }
+    }
 
     /// <summary>Settings → Experimental edits: shows the edits the engine marks experimental.</summary>
     public bool Experimental
@@ -409,6 +443,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
             await Session.StartAsync();
             Ready = true;
             EngineStatus = "Engine running";
+            _ = CheckForUpdateAsync();
             await PollAsync();
             _poll.Start();
         }

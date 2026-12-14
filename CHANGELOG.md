@@ -2,6 +2,37 @@
 
 All notable changes. Versions follow [semantic versioning](https://semver.org).
 
+## 1.3.0
+
+### Added
+
+- **Remove one area of changes.** Saves → "Waiting to be sent" now groups your changes (money, weapons, vehicles,
+  cheats, progress, looks…) with a Remove button for each, so you can drop the cheats and keep the rest. The full
+  list is still there under "Every change, one by one".
+- **Copy diagnostics** (Settings → Report a problem): the app version and the end of the logs, with IP addresses,
+  e-mail addresses, account numbers, tokens and your Windows name taken out, ready to paste into a bug report.
+- **Update check** (Settings → Updates, on by default): one request to GitHub at start-up; if a newer version is out,
+  the app says so and offers its download page. It never downloads or installs anything itself.
+- **winget:** every release now carries ready-made winget manifests.
+- [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md): how saves are pulled and sent back on PS5 and Xbox, what leaves your
+  PC, and what protects it, plus the plan for macOS and Linux.
+
+### Fixed
+
+- Switches in Settings showed as a bare tick box; they're real on/off switches now, with "On"/"Off" beside them.
+- Pages had different widths, and an edit page jumped wider once a save opened. Every page now uses the same width.
+- An edit page could show the old values after you switched saves or applied an edit while it was hidden, or the
+  older save's values if two reads overlapped. Reads now happen one at a time and always after a change.
+- An unexpected answer from the engine on an edit page could close the app; it now shows a message on the page.
+- Closing the window could leave it greyed out and open if stopping the engine failed.
+- The sidebar's subtitle was cut off.
+
+### Security
+
+- Every CI build now starts the real app and opens every page in light and dark themes before it counts as passing.
+- A security scan setup (Semgrep and others through Codacy's CLI) with reviewed exceptions marked in the code.
+- One fewer web site on the list the app may open.
+
 ## 1.2.0
 
 ### Fixed
@@ -47,7 +78,7 @@ All notable changes. Versions follow [semantic versioning](https://semver.org).
 
 ### Changed
 
-- The Full editor page now shows Leonida Editor's name and logo, with Save Garage's credit in its footer and Credits.
+- The Full editor page now shows Leonida Editor's name and logo, with the upstream credit in its footer.
 
 ## 1.0.0
 
@@ -79,4 +110,4 @@ Every edit page works on the same save, and edits from all pages are kept togeth
 
 ### Engine
 
-- Save Garage engine 1.60.1.
+- Save engine 1.60.1.

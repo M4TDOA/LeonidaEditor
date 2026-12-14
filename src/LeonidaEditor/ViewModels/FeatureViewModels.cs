@@ -17,6 +17,7 @@ public abstract class FeaturePageViewModel : ObservableObject
     private bool _loading;
     private string? _problem;
     private string? _loadedFor;
+    private readonly SemaphoreSlim _reloadGate = new(1, 1);
     private bool _visible;
 
     protected FeaturePageViewModel(MainViewModel shell)
@@ -87,29 +88,47 @@ public abstract class FeaturePageViewModel : ObservableObject
     private async Task ReloadAsync(bool force)
     {
         OnPropertyChanged(nameof(HasSave));
-        if (!_visible || !Shell.Ready || Shell.CurrentSlot is not { CanEdit: true } slot)
+        if (force)
         {
-            return;
-        }
-        if (!force && _loadedFor == slot.File)
-        {
-            return;
+            // Bug fix: a reload asked for while the page was hidden used to be dropped, so after an edit or a save
+            // switch the page showed the old values when opened again. Forget what was loaded; the next show reads.
+            _loadedFor = null;
         }
 
-        Loading = true;
+        // One read at a time, in the order asked. Two overlapping reads (switching saves quickly, or an edit landing
+        // while the page loads) could finish out of order and leave the older save's values on screen.
+        await _reloadGate.WaitAsync();
         try
         {
-            Problem = null;
-            await LoadAsync(Shell.Client, slot.File);
-            _loadedFor = slot.File;
-        }
-        catch (Exception e) when (e is EngineException or HttpRequestException or TaskCanceledException)
-        {
-            Problem = e is EngineException ee ? ee.Message : "Couldn't read this save from the engine. Try again.";
+            if (!_visible || !Shell.Ready || Shell.CurrentSlot is not { CanEdit: true } slot || _loadedFor == slot.File)
+            {
+                return;
+            }
+
+            Loading = true;
+            try
+            {
+                Problem = null;
+                await LoadAsync(Shell.Client, slot.File);
+                _loadedFor = slot.File;
+            }
+            catch (Exception e) when (e is EngineException or HttpRequestException or TaskCanceledException
+                                          or System.Text.Json.JsonException or InvalidOperationException
+                                          or FormatException or KeyNotFoundException or InvalidCastException)
+            {
+                // The last five: an answer the page couldn't read (an engine update changed its shape). Said on the
+                // page instead of crashing the app from an event handler.
+                Problem = e is EngineException ee ? ee.Message : "Couldn't read this save from the engine. Try again.";
+                Services.AppLog.Write($"{GetType().Name} load failed: {e.GetType().Name}: {e.Message}");
+            }
+            finally
+            {
+                Loading = false;
+            }
         }
         finally
         {
-            Loading = false;
+            _reloadGate.Release();
         }
     }
 

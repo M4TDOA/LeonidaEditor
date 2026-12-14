@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Save editing problems (a value that won't change, a save that won't load) usually come from the engine.
-        Check [Save Garage's issues](https://github.com/NotHGM/save-garage/issues) too.
+        Pairing or sign-in trouble? [docs/HOW-IT-WORKS.md](https://github.com/M4TDOA/LeonidaEditor/blob/main/docs/HOW-IT-WORKS.md) explains each step.
+        Settings > Report a problem > **Copy diagnostics** copies the logs with personal details taken out. Paste them below.
         **Never attach files from `%LOCALAPPDATA%\LeonidaEditor\engine-data` or `xbox`. They hold sign-ins and account IDs.**
   - type: input
     id: version

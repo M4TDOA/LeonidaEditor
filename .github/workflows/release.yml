@@ -71,6 +71,12 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: ./build/build.ps1 -Version $env:VERSION -Sign:($env:SIGN -eq 'true')
 
+      - name: winget manifests
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: ./build/winget/make-manifests.ps1 -Version $env:VERSION -Installer (Get-ChildItem out/dist/*-setup.exe | Select-Object -First 1).FullName
+
       # Attestations are free on public repositories; skip while private.
       - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
         if: ${{ !github.event.repository.private }}

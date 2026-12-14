@@ -10,7 +10,6 @@ public static class ExternalLinks
     [
         "github.com",
         "garlicsaves.com",
-        "savegarage.dev",
         "gnu.org",
         "xbox.com",
         "support.xbox.com",

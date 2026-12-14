@@ -53,7 +53,7 @@ if (-not (Test-Path (Join-Path $EngineSrc 'engine/main.py'))) {
 }
 $engineCommit = (git -C $EngineSrc rev-parse HEAD).Trim()
 $engineVersion = (Select-String -Path (Join-Path $EngineSrc 'engine/app.py') -Pattern "^VERSION = '([0-9.]+)'").Matches[0].Groups[1].Value
-Write-Host "Save Garage engine $engineVersion ($engineCommit)"
+Write-Host "Engine $engineVersion ($engineCommit)"
 
 # ---------------------------------------------------------------- tests
 if (-not $SkipTests) {
@@ -87,7 +87,7 @@ foreach ($data in 'ui/map/places.json', 'ui/map/ground.bin.gz') {
     Copy-Item -Recurse -Force $from $to
 }
 Get-ChildItem $EngineDst -Recurse -Directory -Filter '__pycache__' | Remove-Item -Recurse -Force
-# Official Save Garage builds carry a relay token; forks must not. Make sure none slipped in.
+# Official upstream builds carry a relay token; forks must not. Make sure none slipped in.
 if (Test-Path (Join-Path $EngineDst 'relay.token')) { throw 'relay.token must not be shipped in Leonida Editor builds.' }
 
 # The PS5's Data Transfer screen shows the sender's name: Leonida Editor, not the engine's own.

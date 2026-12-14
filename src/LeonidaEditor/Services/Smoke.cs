@@ -66,7 +66,9 @@ public static class Smoke
         var host = new DrawingVisual();
         using (var dc = host.RenderOpen())
         {
-            dc.DrawRectangle(window.Background ?? Brushes.Black, null, new Rect(0, 0, content.ActualWidth, content.ActualHeight));
+            // The window is backed by Mica, which a capture can't see: paint the theme's base colour instead, as Windows would.
+            var dark = Application.Current.ThemeMode == ThemeMode.Dark;
+            dc.DrawRectangle(new SolidColorBrush(dark ? Color.FromRgb(0x20, 0x20, 0x20) : Color.FromRgb(0xF3, 0xF3, 0xF3)), null, new Rect(0, 0, content.ActualWidth, content.ActualHeight));
             dc.DrawRectangle(new VisualBrush(content), null, new Rect(0, 0, content.ActualWidth, content.ActualHeight));
         }
         bmp.Render(host);

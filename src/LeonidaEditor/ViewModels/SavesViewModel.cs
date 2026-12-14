@@ -116,6 +116,40 @@ public sealed class SavesViewModel : ObservableObject
         }
     }
 
+    internal async Task RemoveGroupAsync(SlotRow slot, EditGroup group)
+    {
+        if (slot.Applied is null)
+        {
+            return;
+        }
+        var answer = System.Windows.MessageBox.Show(
+            System.Windows.Application.Current.MainWindow,
+            $"Remove the {group.Label.ToLowerInvariant()} changes from {slot.Title}?\n\nEverything else waiting for this save stays.",
+            "Remove changes", System.Windows.MessageBoxButton.OKCancel, System.Windows.MessageBoxImage.Question, System.Windows.MessageBoxResult.Cancel);
+        if (answer == System.Windows.MessageBoxResult.OK)
+        {
+            await _shell.Client.SetEditsAsync(slot.File, _state?.SelectionId, EditGroups.Without(slot.Applied, group));
+            await _shell.RefreshAsync();
+            _shell.Show($"{group.Label} changes removed from {slot.Title}.", MessageKind.Success);
+        }
+    }
+
+    public ICommand RemoveGroupCommand => _removeGroup ??= new RelayCommand(async p =>
+    {
+        try
+        {
+            if (p is GroupRow g)
+            {
+                await RemoveGroupAsync(g.Slot, g.Group);
+            }
+        }
+        catch (Exception e)
+        {
+            _shell.ShowError(e);
+        }
+    }, () => !Busy);
+    private ICommand? _removeGroup;
+
     private static JsonArray ToArray(IEnumerable<ValueEdit> edits) =>
         new(edits.Select(e => (JsonNode)new JsonObject { ["inv"] = e.Inv, ["idx"] = e.Idx, ["value"] = e.Value, ["newValue"] = e.NewValue }).ToArray());
 
@@ -158,7 +192,15 @@ public sealed class SlotRow : ObservableObject
         Money = slot.Money.Where(m => m.Editable).Select(m => new ValueRow(m.Label, null, m.Inv, m.Idx, m.Value, slot.PendingValue(m.Inv, m.Idx, m.Value, "money"), m.Max, this)).ToList();
         Ammo = slot.Ammo.Where(a => a.Full > 0).Select(a => new ValueRow(a.Label, a.Owner, a.Inv, a.Idx, a.Value, slot.PendingValue(a.Inv, a.Idx, a.Value, "ammo"), a.Full, this)).ToList();
         Changes = slot.Changes.Count > 40 ? [.. slot.Changes.Take(40), $"…and {slot.Changes.Count - 40} more"] : slot.Changes;
+        Applied = slot.Applied;
+        Groups = EditGroups.Read(slot.Applied).Select(g => new GroupRow(g, this)).ToList();
     }
+
+    internal System.Text.Json.Nodes.JsonObject? Applied { get; }
+
+    /// <summary>The waiting edits by area, each removable on its own.</summary>
+    public IReadOnlyList<GroupRow> Groups { get; }
+    public bool HasGroups => Groups.Count > 0;
 
     public string File { get; }
     public string Title { get; }
@@ -285,4 +327,10 @@ public sealed class ValueRow : ObservableObject
         OnPropertyChanged(nameof(IsValid));
         OnPropertyChanged(nameof(HasChange));
     }
+}
+
+public sealed record GroupRow(EditGroup Group, SlotRow Slot)
+{
+    public string Label => Group.Label;
+    public string CountText => Group.Count == 1 ? "1 change" : $"{Group.Count} changes";
 }

@@ -31,7 +31,7 @@ def main(engine_dir):
     (root / 'MODIFIED.md').write_text(
         '# Modified by Leonida Editor\n\n'
         f'{ATTRIBUTION}\n\n'
-        'Leonida Editor is a modified version of Save Garage and not the official Save Garage.\n\n'
+        'Leonida Editor is a modified version and not the official one.\n\n'
         f'On {datetime.date.today().isoformat()}, the Leonida Editor build (https://github.com/M4TDOA/LeonidaEditor) '
         'changed the name the PS5 transfer announces, with tools/brand_engine.py:\n\n'
         + ''.join(f'- {rel}: `{old}` became `{new}`\n' for rel, old, new in CHANGES)

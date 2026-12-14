@@ -4,7 +4,7 @@ namespace LeonidaEditor.Core.Engine;
 /// Where the bundled engine and its Python live next to LeonidaEditor.exe:
 /// <code>
 /// LeonidaEditor.exe
-/// engine\engine\main.py      (Save Garage engine, from the submodule)
+/// engine\engine\main.py      (the save engine, from the submodule)
 /// engine\ui\...              (its web editor)
 /// python\python.exe          (embeddable CPython with the engine's packages)
 /// </code>

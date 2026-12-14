@@ -9,10 +9,8 @@ obligations this project has and the risks it carries, and how the project meets
 
 ## 1. The licence: GPL-3.0
 
-Leonida Editor ships the Save Garage engine, which is licensed under the GNU General Public License version 3, so
-Leonida Editor as a whole is distributed under the GPL-3.0 too (see [LICENSE](../LICENSE)).
-
-What that means in practice:
+Leonida Editor ships a save engine licensed under the GNU General Public License version 3, so Leonida Editor as a
+whole is distributed under the GPL-3.0 too (see [LICENSE](../LICENSE)).
 
 | You may | You must |
 |---|---|
@@ -20,32 +18,38 @@ What that means in practice:
 | Charge money for copies (not recommended, see section 5) | Give everyone who gets the app its complete source code, under the same licence |
 | Use your own name, logo and branding | Keep the licence text (`LICENSE.txt` ships next to the app) and all existing copyright notices |
 |  | Show "Appropriate Legal Notices" in the app: copyright, no warranty, licence (Settings → Legal) |
-|  | Mark your changes as yours (this README, NOTICE.md and git history do this) |
+|  | Mark your changes as yours (this README, NOTICE.md, `engine/MODIFIED.md` and git history do this) |
 
 **Source code with every release.** The GPL requires the "Corresponding Source" for every binary. Each GitHub
 release is built from a tagged commit of this repository, and the engine is pinned as a git submodule, so the tag is
 the exact source. Never delete a release tag while its download is still offered.
 
-## 2. Save Garage's additional terms
+## 2. The engine's additional terms (the only required mentions)
 
-Save Garage's NOTICE file adds terms under section 7 of the GPL. Anyone who distributes the engine, changed or not,
-must keep them. This is how Leonida Editor meets each one:
+The engine's NOTICE file adds four terms under section 7 of the GPL. They are why its author's name appears at all,
+and they fix exactly where:
 
-| Term | What it requires | How Leonida Editor meets it |
+| Term | What it requires | Where Leonida Editor meets it |
 |---|---|---|
-| 1. Attribution | The exact line `Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)`, unchanged and visible, in the README and in the app's legal notices; keep the NOTICE file | README "Credits and licence"; Settings → Legal; the engine's NOTICE ships in the `engine` folder |
-| 2. Modified version | Say clearly, in the README and in the app, that it's a modified version and not the official one; don't suggest NotHGM supports it | Same two places, word for word |
-| 3. Money | Never use "Save Garage" or "NotHGM" to ask for money; don't redirect Save Garage's support links | No donation links use their names; Save Garage's own support link points to savegarage.dev |
-| 4. Name and logo | A distributed modified version must use a different name and logo | Name "Leonida Editor" and an original icon |
+| 1. Attribution | One exact line, unchanged and visible, in the README and in the app's legal notices; keep the NOTICE file | README "Credits and licence"; Settings → Legal; `engine/NOTICE` ships in every build |
+| 2. Modified version | Say clearly, in the README and in the app, that it's a modified version and not the official one, and not supported by the engine's author | The sentence right under the attribution line, in both places |
+| 3. Money | Never use the engine's or its author's name to ask for money; don't redirect the engine's support links | No donation links at all |
+| 4. Name and logo | A distributed modified version must use a different name and logo | "Leonida Editor" and an original icon |
 
-Their NOTICE also *asks* (not a licence term) that forks link to https://savegarage.dev/support next to the
-attribution. Leonida Editor does, in the README and in Settings → Legal.
+The required line is, word for word:
 
-**So "Save Garage" can't disappear completely.** The main screens carry only Leonida Editor's name, but the
-attribution and "modified version" statement must stay in Settings → Legal and the README. Removing them would break
-the licence and let NotHGM file a takedown.
+> Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 
-**No Save Garage screen in the app.** Every screen is Leonida Editor's own. The engine's web page isn't shipped: the
+**That is the minimum, and the project keeps to it.** The name appears only in: that line and the modified-version
+sentence (README, Settings → Legal, release notes), NOTICE.md and `engine/MODIFIED.md` (licence notices), and
+technical identifiers the engine needs to run (the submodule URL, `SAVEGARAGE_*` environment variables, the token
+header name, the original strings `tools/brand_engine.py` replaces). Every other screen, document and comment says
+"the engine". Removing the required lines would break the licence and let the author file a takedown, so they stay.
+
+The engine's NOTICE also *asks* (it's not a licence term) for a link to the author's support page next to the
+attribution. Leonida Editor doesn't include it; that's allowed.
+
+**No engine screen in the app.** Every screen is Leonida Editor's own. The engine's web page isn't shipped: the
 build copies only its Python code, the PS5 transfer code and two data files it reads (teleport places and ground
 heights). `tools/brand_engine.py` changes one thing in the engine: the name the PS5's Data Transfer screen shows
 becomes "Leonida Editor" (term 4). It writes `engine/MODIFIED.md` with the change and the date (GPL section 5a). If an
@@ -60,7 +64,7 @@ engine update moves that line, the build stops with a clear message.
 - **PlayStation, PS5 and Xbox** belong to Sony and Microsoft. The app names them in text only. Their **logos** are
   not used, and shouldn't be: both companies license their logos only to approved partners.
 - **No game artwork in your own files.** The icon, screenshots and README images are original or show this app only.
-  The engine's web folder holds GTA VI artwork that Save Garage marks as Rockstar's and *not* covered by the GPL
+  The engine's web folder holds GTA VI artwork that the engine marks as Rockstar's and *not* covered by the GPL
   (`engine/ui/art`, see the engine's NOTICE). Leonida Editor's builds leave the whole web folder out, so none of it ships.
 - **Disclaimers** in Settings → Legal and the README state the app isn't made or endorsed by any of these companies.
 
@@ -94,7 +98,7 @@ console save editors, and isn't a licence.
 The lowest-risk way to publish:
 
 - No price, no paid features, no ads, no paywalled builds.
-- If you add a donation link, make it clearly for your own work, never with the names "Save Garage" or "NotHGM" (term 3).
+- If you add a donation link, make it clearly for your own work, never with the engine's or its author's name (term 3).
 - No GTA VI artwork, logos or leaked material in the repository, releases or social posts.
 - Nothing for GTA Online: no online currency, unlocks or anything that affects other players.
 
@@ -111,7 +115,7 @@ GitHub processes DMCA notices by disabling the repository or files named in them
 
 1. Don't panic, and don't delete history in a hurry. Read exactly what is claimed.
 2. If it's about something you can remove (artwork, a name), remove it and say so.
-3. If it's from NotHGM about the licence terms, fix the attribution or naming they point to.
+3. If it's from the engine's author about the licence terms, fix the attribution or naming they point to.
 4. If you think it's wrong, GitHub allows a counter-notice, which is a legal statement. Talk to a lawyer first.
 
 ## 8. macOS and Linux releases
@@ -133,5 +137,5 @@ Before every release:
 - [ ] `engine/MODIFIED.md` is in the build (`tools/brand_engine.py` writes it)
 - [ ] The release is built from a tag that stays published
 - [ ] No game artwork, logos or leaked material added to this repository
-- [ ] No price, paywall or donation request using Save Garage's or NotHGM's names
+- [ ] No price, paywall or donation request using the engine's or its author's name
 - [ ] The engine submodule update was reviewed (its NOTICE terms can change between versions)

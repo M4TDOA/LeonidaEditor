@@ -47,6 +47,13 @@ public sealed class AppSettings
         set => _data["experimental"] = value;
     }
 
+    /// <summary>Ask GitHub once at start-up whether a newer version is out. On unless the user turns it off.</summary>
+    public bool CheckForUpdates
+    {
+        get => (_data["checkUpdates"] as JsonValue)?.TryGetValue(out bool on) != true || on;
+        set => _data["checkUpdates"] = value;
+    }
+
     /// <summary>Writes the file; a failure is ignored (a setting that isn't remembered isn't worth an error).</summary>
     public void Save()
     {

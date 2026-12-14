@@ -1,7 +1,5 @@
-using System.IO;
 using System.Windows;
 using System.Windows.Threading;
-using LeonidaEditor.Core;
 using LeonidaEditor.ViewModels;
 
 namespace LeonidaEditor;
@@ -49,14 +47,7 @@ public partial class App : Application
     private void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         Services.Smoke.Failures++;
-        try
-        {
-            File.AppendAllText(Path.Combine(AppPaths.Logs, "app.log"), $"{DateTimeOffset.Now:O} {e.Exception}\n");
-        }
-        catch (IOException)
-        {
-            // nowhere to write; still show the message
-        }
+        Services.AppLog.Write(e.Exception.ToString());
 
         if (MainWindow?.DataContext is MainViewModel vm)
         {

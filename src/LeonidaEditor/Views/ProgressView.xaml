@@ -7,7 +7,7 @@
     <vm:VisibleWhenSetConverter x:Key="VisibleWhenSet" />
   </UserControl.Resources>
   <DockPanel Margin="40,28,40,24">
-    <StackPanel DockPanel.Dock="Top" MaxWidth="880" HorizontalAlignment="Left">
+    <StackPanel DockPanel.Dock="Top" MaxWidth="880" HorizontalAlignment="Left" v:PageLayout.Fill="True">
       <v:EditHeader Title="Progress"
                     Description="The game's 100% checklist for this save: what's done, what's left, and what you can complete from here." />
 
@@ -29,7 +29,7 @@
       </Border>
     </StackPanel>
 
-    <ListBox ItemsSource="{Binding Lines}" MaxWidth="880" HorizontalAlignment="Left" Margin="0,8,0,0"
+    <ListBox ItemsSource="{Binding Lines}" MaxWidth="880" HorizontalAlignment="Left" v:PageLayout.Fill="True" Margin="0,8,0,0"
              Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
              AutomationProperties.Name="Checklist">
       <ListBox.ItemContainerStyle>

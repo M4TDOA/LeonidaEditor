@@ -140,6 +140,55 @@
     </Setter>
   </Style>
 
+  <!-- A Windows 11 style on/off switch for a CheckBox. WPF's Fluent theme has no ToggleSwitch, so this draws one
+       with the theme's own brushes: an outlined track when off, an accent track when on, "On"/"Off" beside it like
+       Windows Settings, a focus ring for the keyboard, and Space to flip it (CheckBox behaviour). -->
+  <Style x:Key="ToggleSwitch" TargetType="CheckBox">
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="CheckBox">
+          <StackPanel Orientation="Horizontal" Background="Transparent">
+            <TextBlock x:Name="State" Text="Off" Width="28" Margin="0,0,10,0" VerticalAlignment="Center"
+                       Style="{StaticResource BodyText}" TextAlignment="Right" />
+            <Grid Width="44" Height="22">
+              <Border x:Name="Ring" CornerRadius="13" Margin="-3" BorderThickness="2" Visibility="Collapsed"
+                      BorderBrush="{DynamicResource TextFillColorPrimaryBrush}" />
+              <Border x:Name="Track" CornerRadius="11" BorderThickness="1"
+                      Background="{DynamicResource ControlAltFillColorSecondaryBrush}"
+                      BorderBrush="{DynamicResource ControlStrongStrokeColorDefaultBrush}" />
+              <Ellipse x:Name="Knob" Width="12" Height="12" Margin="5,0" HorizontalAlignment="Left"
+                       Fill="{DynamicResource TextFillColorSecondaryBrush}" />
+            </Grid>
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="State" Property="Text" Value="On" />
+              <Setter TargetName="Track" Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+              <Setter TargetName="Track" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+              <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+              <Setter TargetName="Knob" Property="Width" Value="14" />
+              <Setter TargetName="Knob" Property="Height" Value="14" />
+              <Setter TargetName="Knob" Property="Margin" Value="4,0" />
+              <Setter TargetName="Knob" Property="Fill" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Knob" Property="Width" Value="14" />
+              <Setter TargetName="Knob" Property="Height" Value="14" />
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="Ring" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
 
 </ResourceDictionary>

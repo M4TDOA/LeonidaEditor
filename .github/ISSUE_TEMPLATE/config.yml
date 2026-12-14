@@ -3,6 +3,6 @@ contact_links:
   - name: Security problem
     url: https://github.com/M4TDOA/LeonidaEditor/security/advisories/new
     about: Report privately, not in a public issue.
-  - name: Save editing problems
-    url: https://github.com/NotHGM/save-garage/issues
-    about: Problems with what a save edit does belong to the Save Garage engine.
+  - name: How saves are pulled and secured
+    url: https://github.com/M4TDOA/LeonidaEditor/blob/main/docs/HOW-IT-WORKS.md
+    about: PS5, Xbox, what leaves your PC, and fixes for pairing problems.

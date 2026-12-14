@@ -22,7 +22,7 @@ Start small: change one thing, send it back, and check it loads before you chang
 
 Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 
-Leonida Editor is a modified version of Save Garage and not the official Save Garage. Free software under the GNU
+Leonida Editor is a modified version and not the official one. Free software under the GNU
 GPL v3, with no warranty. Not made or endorsed by Rockstar Games, Take-Two, Sony, Microsoft or GarlicSaves.
 Source code for this release: the tag it was built from.
 

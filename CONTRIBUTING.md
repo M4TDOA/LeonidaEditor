@@ -5,9 +5,9 @@ Thanks for helping. A few things keep Leonida Editor easy to trust and easy to r
 ## Before you start
 
 - For anything bigger than a small fix, open an issue first so we can agree on the approach.
-- Save-format work (new edits, game data, transfer code) belongs in the
-  [Save Garage engine](https://github.com/NotHGM/save-garage). Leonida Editor only
-  updates its submodule to pick those changes up.
+- Save-format work (new edits, game data, transfer code) belongs in the upstream
+  engine (the `engine/` submodule). Leonida Editor only updates the submodule to
+  pick those changes up.
 
 ## Building and testing
 
@@ -22,7 +22,7 @@ tests also run on Linux and macOS.
 
 ## Rules for changes
 
-- **Security:** don't loosen the engine's loopback, port or token rules, the
+- **Security:** don't loosen the engine's loopback, port or token rules, or
   the list of web sites the app may open (`ExternalLinks`) without saying why in
   the pull request. Don't add network calls from the app itself.
 - **Dependencies:** add a package only when it's clearly worth it. Versions go
@@ -35,7 +35,7 @@ tests also run on Linux and macOS.
 
 ## Legal notices
 
-Don't remove or reword the Save Garage attribution or the "modified version" statement in the README,
+Don't remove or reword the upstream attribution or the "modified version" statement in the README,
 NOTICE.md or Settings → Legal: the engine's licence requires them. See [docs/LEGAL.md](docs/LEGAL.md).
 
 ## Licence

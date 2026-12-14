@@ -116,8 +116,26 @@
                        Visibility="{Binding HasChangesPending, Converter={StaticResource BoolToVisibility}}" />
             <TextBlock Style="{StaticResource CaptionText}" Margin="0,0,0,8"
                        Visibility="{Binding HasChangesPending, Converter={StaticResource BoolToVisibility}}"
-                       Text="Changes from every page for this save. Send them from the PS5 or Xbox page, or select Undo all edits to drop them." />
-            <ItemsControl ItemsSource="{Binding Changes}" Focusable="False" AutomationProperties.Name="Changes waiting to be sent">
+                       Text="Changes from every page for this save. Remove a part you don't want, then send the rest from the PS5 or Xbox page." />
+            <ItemsControl ItemsSource="{Binding Groups}" Focusable="False" Margin="0,0,0,12" AutomationProperties.Name="Changes by area">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Style="{StaticResource SettingRow}" Margin="0,0,0,6">
+                    <DockPanel>
+                      <Button DockPanel.Dock="Right" Content="Remove" MinWidth="88" Padding="12,5"
+                              Command="{Binding DataContext.RemoveGroupCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                              CommandParameter="{Binding}" AutomationProperties.Name="{Binding Label, StringFormat=Remove {0} changes}" />
+                      <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Label}" Style="{StaticResource BodyStrongText}" />
+                        <TextBlock Text="{Binding CountText}" Style="{StaticResource CaptionText}" />
+                      </StackPanel>
+                    </DockPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Expander Header="Every change, one by one" Visibility="{Binding HasChangesPending, Converter={StaticResource BoolToVisibility}}">
+            <ItemsControl ItemsSource="{Binding Changes}" Focusable="False" Margin="0,8,0,0" AutomationProperties.Name="Changes waiting to be sent">
               <ItemsControl.ItemTemplate>
                 <DataTemplate>
                   <DockPanel Margin="0,2">
@@ -128,6 +146,7 @@
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
+            </Expander>
           </StackPanel>
         </ScrollViewer>
       </DockPanel>

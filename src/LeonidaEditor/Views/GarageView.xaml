@@ -7,12 +7,12 @@
     <vm:VisibleWhenSetConverter x:Key="VisibleWhenSet" />
   </UserControl.Resources>
   <DockPanel Margin="40,28,40,24">
-    <StackPanel DockPanel.Dock="Top" MaxWidth="880" HorizontalAlignment="Left">
+    <StackPanel DockPanel.Dock="Top" MaxWidth="880" HorizontalAlignment="Left" v:PageLayout.Fill="True">
       <v:EditHeader Title="Garage"
                     Description="Change the vehicles you have, or add new ones to the garages you own." />
     </StackPanel>
 
-    <TabControl MaxWidth="880" HorizontalAlignment="Left" Background="Transparent" BorderThickness="0" Padding="0,8,0,0">
+    <TabControl MaxWidth="880" HorizontalAlignment="Left" v:PageLayout.Fill="True" Background="Transparent" BorderThickness="0" Padding="0,8,0,0">
       <TabItem Header="Your vehicles" AutomationProperties.Name="Your vehicles">
         <DockPanel>
           <TextBlock DockPanel.Dock="Top" Style="{StaticResource SecondaryText}" Margin="4,8,0,8" TextWrapping="Wrap"

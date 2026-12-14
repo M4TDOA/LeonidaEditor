@@ -9,7 +9,7 @@
   </UserControl.Resources>
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
-    <StackPanel Margin="40,28,40,40" MaxWidth="880" HorizontalAlignment="Left">
+    <StackPanel Margin="40,28,40,40" MaxWidth="880" HorizontalAlignment="Left" v:PageLayout.Fill="True">
 
       <TextBlock Text="Xbox Series X|S" Style="{StaticResource TitleText}" />
       <TextBlock Style="{StaticResource SecondaryText}" Margin="0,8,0,16" MaxWidth="640" HorizontalAlignment="Left"

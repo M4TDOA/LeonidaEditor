@@ -25,7 +25,7 @@
         <Image Source="pack://application:,,,/Assets/app.ico" Width="20" Height="20" />
         <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
           <TextBlock Text="Leonida Editor" Style="{StaticResource BodyStrongText}" />
-          <TextBlock Text="GTA VI save editor for Xbox and PS5" Style="{StaticResource CaptionText}" />
+          <TextBlock Text="GTA VI save editor" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" />
         </StackPanel>
       </StackPanel>
 

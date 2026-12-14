@@ -14,8 +14,6 @@ public static class AppPaths
     /// <summary>The engine's data: pairings, downloads, backups of every save.</summary>
     public static string EngineData => Ensure(Path.Combine(Root, "engine-data"));
 
-    /// <summary>The embedded editor's browser profile (cookies, cache).</summary>
-
     public static string Logs => Ensure(Path.Combine(Root, "logs"));
 
     public static string Settings => Path.Combine(Ensure(Root), "settings.json");

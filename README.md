@@ -83,14 +83,22 @@ Go back to the **PS5** or **Xbox** page and select **Send back**. Then load your
 - Colour is never the only signal: every status also has words.
 - Guides use short steps and plain language. Something unclear? [Tell us](https://github.com/M4TDOA/LeonidaEditor/issues/new/choose).
 
-## Privacy
+## Privacy and security
 
-Leonida Editor has no account, no ads and no tracking. It sends nothing about you anywhere.
+Leonida Editor has no account, no ads and no tracking. It sends nothing about you anywhere. The only request it makes
+for itself is an optional check for a newer version on GitHub (Settings → Updates).
 
 - **PS5:** your save and your PSN account ID go to GarlicSaves, which unlocks the save for editing and locks it again.
 - **Xbox:** your save goes to and from Microsoft's Xbox cloud storage, using the Xbox app's sign-in. Leonida Editor never sees your password.
 
 Your backups stay on your PC in `%LOCALAPPDATA%\LeonidaEditor\engine-data`.
+
+**How saves are pulled and sent back on each platform, what leaves your PC and what protects it:**
+[docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md). The full list of security measures is in
+[docs/SECURITY-MODEL.md](docs/SECURITY-MODEL.md).
+
+Need help? Settings → Report a problem → **Copy diagnostics** copies the logs with IP addresses, account numbers,
+tokens and your Windows name taken out.
 
 ## Coming next
 
@@ -110,13 +118,11 @@ See [BUILDING.md](docs/BUILDING.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [SEC
 
 Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 
-Leonida Editor is a modified version of Save Garage and **not the official Save Garage**. NotHGM doesn't make, check
-or support it, so please report problems with Leonida Editor here. If you like the editing engine, you can support
-its author at https://savegarage.dev/support.
+Leonida Editor is a modified version and **not the official one**. NotHGM doesn't make, check or support it, so
+please report problems here.
 
-Leonida Editor is free software under the [GNU General Public License v3.0](LICENSE), with no warranty. Save Garage's
-licence notices and additional terms ship in its NOTICE file and are summarised in [NOTICE.md](NOTICE.md). Full
-details: [docs/LEGAL.md](docs/LEGAL.md).
+Free software under the [GNU General Public License v3.0](LICENSE), with no warranty. The engine's licence notices
+and additional terms ship unchanged in `engine/NOTICE`; see [NOTICE.md](NOTICE.md) and [docs/LEGAL.md](docs/LEGAL.md).
 
 Not made, approved or endorsed by Rockstar Games, Take-Two Interactive, Sony Interactive Entertainment, Microsoft or
 GarlicSaves. Game, console and service names are only used to say what the app works with.

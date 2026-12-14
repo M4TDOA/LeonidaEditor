@@ -6,7 +6,7 @@ using LeonidaEditor.Core.Security;
 namespace LeonidaEditor.Core.Engine;
 
 /// <summary>
-/// Starts the Save Garage engine as a child process that only this app can
+/// Starts the save engine as a child process that only this app can
 /// talk to: loopback address, a port chosen at random, and a token made for
 /// this run. The engine ends when Leonida Editor ends (stdin lifeline plus a job
 /// object on Windows).

@@ -112,11 +112,18 @@ public partial class MainWindow : Window
         e.Cancel = true;
         _closing = true;
         IsEnabled = false;
-        foreach (var page in _pages.Values.OfType<IDisposable>())
+        try
         {
-            page.Dispose();
+            foreach (var page in _pages.Values.OfType<IDisposable>())
+            {
+                page.Dispose();
+            }
+            await _vm.DisposeAsync();
         }
-        await _vm.DisposeAsync();
-        Close();
+        finally
+        {
+            // Bug fix: an error while stopping the engine left a disabled window that wouldn't close.
+            Close();
+        }
     }
 }

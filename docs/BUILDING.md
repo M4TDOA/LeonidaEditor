@@ -38,7 +38,7 @@ so F5 works after that. DevTools are on in Debug builds only.
 src/LeonidaEditor.Core/   engine host, API client, state model, security rules (any OS)
 src/LeonidaEditor/        WPF app: views, view models, embedded editor
 tests/                 xUnit tests for the core library
-engine/                Save Garage engine (git submodule)
+engine/                save engine (git submodule, upstream)
 build/                 build, signing and installer scripts, pinned hashes
 docs/                  user guides, legal guide, roadmap, design rules, security model, this file
 tools/make_icon.py     draws the app icon (src/LeonidaEditor/Assets/app.ico) and the README icon

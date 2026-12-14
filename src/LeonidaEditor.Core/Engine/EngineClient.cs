@@ -103,6 +103,22 @@ public sealed class EngineClient : IDisposable
         return EngineState.ReadInt(answer?["job"]);
     }
 
+    /// <summary>Replaces a save's waiting edits with exactly <paramref name="edits"/> (no merge). With nothing
+    /// left, the save is put back to how it was downloaded.</summary>
+    public async Task<int?> SetEditsAsync(string slot, string? selectionId, JsonObject? edits, CancellationToken ct = default)
+    {
+        if (edits is null)
+        {
+            var restored = await RestoreSlotAsync(slot, selectionId, ct).ConfigureAwait(false);
+            return EngineState.ReadInt(restored?["job"]);
+        }
+        var body = (JsonObject)edits.DeepClone();
+        body["slot"] = slot;
+        body["selectionId"] = selectionId;
+        var answer = await PostAsync("api/patch", body, ct).ConfigureAwait(false);
+        return EngineState.ReadInt(answer?["job"]);
+    }
+
     /// <summary>Polls the state until the job is no longer running; returns how it ended.</summary>
     public async Task<JobInfo?> WaitForJobAsync(int? jobId, TimeSpan timeout, CancellationToken ct = default)
     {

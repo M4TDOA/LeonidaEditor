@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:v="clr-namespace:LeonidaEditor.Views">
   <DockPanel Margin="40,28,40,24">
-    <StackPanel DockPanel.Dock="Top" MaxWidth="880" HorizontalAlignment="Left">
+    <StackPanel DockPanel.Dock="Top" MaxWidth="880" HorizontalAlignment="Left" v:PageLayout.Fill="True">
       <v:EditHeader Title="Teleport"
                     Description="Choose where you start when you load this save. Only the place you load in changes; your progress stays the same." />
 
@@ -27,7 +27,7 @@
       </Border>
     </StackPanel>
 
-    <ListBox ItemsSource="{Binding Spots}" MaxWidth="880" HorizontalAlignment="Left" Margin="0,8,0,0"
+    <ListBox ItemsSource="{Binding Spots}" MaxWidth="880" HorizontalAlignment="Left" v:PageLayout.Fill="True" Margin="0,8,0,0"
              Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
              VirtualizingPanel.IsVirtualizing="True" AutomationProperties.Name="Places">
       <ListBox.ItemContainerStyle>
