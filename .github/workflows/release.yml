@@ -1,14 +1,13 @@
 name: Release
 
 # Builds, signs (if a certificate is set up), attests and creates a draft
-# GitHub release. Start it either way:
-#   - Actions > Release > Run workflow, and type the version (e.g. 0.1.0).
-#     The release creates the v0.1.0 tag on the commit it built.
-#   - or push a tag like v0.1.0.
-# Review the draft, then publish it.
+# GitHub release. Start it from Actions > Release > Run workflow, and type the
+# version (e.g. 0.1.0). Review the draft, then publish it: publishing creates the
+# v0.1.0 tag on the commit that was built.
+#
+# Deliberately no tag trigger: publishing creates the tag, and a tag trigger would
+# rebuild and try to replace the files of the release that was just published.
 on:
-  push:
-    tags: ['v*.*.*']
   workflow_dispatch:
     inputs:
       version:
