@@ -4,11 +4,12 @@
 
 <h1 align="center">Leonida Editor</h1>
 
-<p align="center"><b>GTA VI save editor for Xbox and PS5</b><br>
+<p align="center"><b>GTA VI (GTA 6) save editor for PS5 and Xbox Series X|S</b><br>
 Change your money, ammo, cars and more in your GTA VI story save, from your Windows PC.</p>
 
 <p align="center">
   <a href="https://github.com/M4TDOA/LeonidaEditor/releases/latest"><b>Download for Windows</b></a> ·
+  <a href="https://m4tdoa.github.io/LeonidaEditor/">Website</a> ·
   <a href="docs/guide/ps5.md">PS5 guide</a> ·
   <a href="docs/guide/xbox.md">Xbox guide</a> ·
   <a href="docs/guide/troubleshooting.md">Help</a>

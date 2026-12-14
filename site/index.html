@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonida Editor: free GTA 6 save editor for PS5 and Xbox</title>
+<meta name="description" content="Leonida Editor is a free, open-source GTA VI save editor for PS5 and Xbox Series X|S. Change money, ammo, weapons, cars, cheats and story progress from your Windows PC. Your save is backed up first.">
+<link rel="canonical" href="https://m4tdoa.github.io/LeonidaEditor/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#170e2b">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- GOOGLE_SITE_VERIFICATION -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leonida Editor">
+<meta property="og:title" content="Leonida Editor: free GTA 6 save editor for PS5 and Xbox">
+<meta property="og:description" content="Change money, weapons, cars, cheats and story progress in your GTA VI save. Free and open source, for Windows.">
+<meta property="og:url" content="https://m4tdoa.github.io/LeonidaEditor/">
+<meta property="og:image" content="https://m4tdoa.github.io/LeonidaEditor/img/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Leonida Editor, a GTA VI save editor for PS5 and Xbox, shown on its Home screen">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Leonida Editor",
+  "alternateName": ["GTA 6 save editor", "GTA VI save editor"],
+  "description": "Free, open-source save editor for Grand Theft Auto VI story saves on PS5 and Xbox Series X|S. Edit money, ammo, weapons, vehicles, cheats and story progress from a Windows PC.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "url": "https://m4tdoa.github.io/LeonidaEditor/",
+  "downloadUrl": "https://github.com/M4TDOA/LeonidaEditor/releases/latest",
+  "softwareVersion": "1.3.0",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "screenshot": "https://m4tdoa.github.io/LeonidaEditor/img/home.webp",
+  "author": { "@type": "Person", "name": "M4TDOA", "url": "https://github.com/M4TDOA" }
+}
+</script>
+
+<style>
+@font-face {
+  font-family: "Bricolage";
+  src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --night: #170e2b;
+  --night-2: #21163b;
+  --line: #3a2c5c;
+  --text: #f4eeff;
+  --muted: #b9aecf;
+  --magenta: #ff4f8b;
+  --sunset: #ff9a3c;
+  --sun: #ffd166;
+  --link: #7fe3d6;
+  --band: linear-gradient(90deg, var(--magenta), var(--sunset) 55%, var(--sun));
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 "Bricolage", system-ui, "Segoe UI", sans-serif;
+  font-optical-sizing: auto;
+}
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+header.top { padding: 22px 0; }
+header.top .wrap { display: flex; align-items: center; gap: 12px; }
+header.top img { width: 36px; height: 36px; }
+header.top .name { font-weight: 700; font-size: 1.1rem; margin-right: auto; }
+header.top nav { display: flex; gap: 22px; font-size: 0.98rem; }
+header.top nav a { color: var(--muted); text-decoration: none; }
+header.top nav a:hover { color: var(--text); }
+
+/* The one loud thing: the app window sitting on a Leonida sunset horizon. */
+.hero { padding: 56px 0 0; }
+.hero h1 {
+  margin: 0;
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  font-stretch: 85%;
+}
+.hero .lede { max-width: 58ch; margin: 22px 0 30px; font-size: 1.2rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.button {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--night);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { background: var(--sun); color: var(--night); }
+.actions .meta { color: var(--muted); font-size: 0.95rem; }
+
+.horizon { position: relative; margin-top: 56px; padding-bottom: 72px; }
+.horizon::before {
+  content: "";
+  position: absolute;
+  inset: 34% 0 0 0;
+  background: var(--band);
+}
+.horizon::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0; height: 40%;
+  background: repeating-linear-gradient(180deg, var(--night) 0 6px, transparent 6px 22px);
+  opacity: 0.55;
+}
+.horizon .shot {
+  position: relative;
+  z-index: 1;
+  width: min(1040px, 100% - 48px);
+  margin-inline: auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #ffffff22;
+  box-shadow: 0 30px 80px -20px #0b0618;
+}
+
+section { padding: 88px 0 0; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; font-weight: 750; }
+h3 { font-size: 1.15rem; margin: 0 0 4px; font-weight: 700; }
+.intro { max-width: 62ch; color: var(--muted); margin: 0 0 40px; }
+
+.edits { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.edits dl { margin: 0; display: grid; gap: 22px; }
+.edits dt { font-weight: 700; font-size: 1.12rem; }
+.edits dd { margin: 2px 0 0; color: var(--muted); }
+.edits figure { margin: 0; display: grid; gap: 18px; }
+.edits figure img { border-radius: 10px; border: 1px solid var(--line); }
+figcaption { color: var(--muted); font-size: 0.9rem; }
+
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+ol.steps li { counter-increment: step; border-top: 3px solid var(--line); padding-top: 18px; }
+ol.steps li::before { content: counter(step); display: block; font-size: 2.6rem; font-weight: 800; line-height: 1; margin-bottom: 12px; color: var(--sunset); }
+ol.steps p { margin: 0; color: var(--muted); }
+
+.platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.platforms p { color: var(--muted); margin: 0 0 12px; }
+
+.faq { max-width: 780px; }
+details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 18px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--sunset); font-weight: 400; font-size: 1.4rem; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { color: var(--muted); margin: 10px 0 0; max-width: 68ch; }
+
+.cta { padding: 96px 0; }
+.cta .wrap { border-top: 1px solid var(--line); padding-top: 64px; }
+
+footer { border-top: 6px solid transparent; border-image: var(--band) 1; padding: 36px 0 48px; color: var(--muted); font-size: 0.9rem; }
+footer p { margin: 0 0 10px; max-width: 90ch; }
+
+@media (max-width: 820px) {
+  header.top nav { display: none; }
+  .edits, .platforms { grid-template-columns: 1fr; }
+  ol.steps { grid-template-columns: 1fr; }
+  .horizon { margin-top: 40px; padding-bottom: 40px; }
+  section { padding-top: 64px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background-color .15s ease; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="img/icon.png" alt="" width="36" height="36">
+    <span class="name">Leonida Editor</span>
+    <nav aria-label="Page">
+      <a href="#edits">What it edits</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">Questions</a>
+      <a href="https://github.com/M4TDOA/LeonidaEditor">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>GTA 6 save editor for PS5 and Xbox</h1>
+      <p class="lede">Leonida Editor changes your GTA VI story save from a Windows PC: money, ammo, weapons, cars,
+        cheats and progress. It's free, open source, and it backs up your save before it touches anything.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/M4TDOA/LeonidaEditor/releases/latest">Download for Windows</a>
+        <span class="meta">Version 1.3.0. Windows 10 and 11. No account, no ads.</span>
+      </div>
+    </div>
+    <div class="horizon">
+      <img class="shot" src="img/home.webp" width="1600" height="1000"
+           alt="Leonida Editor's Home screen. It asks where your save is, with buttons to set up a PlayStation 5 or an Xbox Series X|S, and notes that every save is backed up first.">
+    </div>
+  </div>
+
+  <section id="edits">
+    <div class="wrap">
+      <h2>What you can change in a GTA VI save</h2>
+      <p class="intro">Every edit works on story mode saves. Pick what you want, check the list of changes, then send the
+        save back to your console.</p>
+      <div class="edits">
+        <dl>
+          <div><dt>Money and ammo</dt><dd>Set your cash and every ammo type, with the game's own limits shown so you
+            don't go past them.</dd></div>
+          <div><dt>Weapons and items</dt><dd>Give Lucia and Jason guns, the way the game adds a gun you buy, plus
+            full pocket items.</dd></div>
+          <div><dt>Cars and garages</dt><dd>Add cars, bikes and police vehicles, change plates, fit upgrades and
+            remove trackers. A mod shop for parts and paint finishes is in the experimental edits.</dd></div>
+          <div><dt>Player and world</dt><dd>Max health, armour, skills and fitness. Set the time, reveal the map,
+            unlock radio stations, add phone contacts, choose where you start.</dd></div>
+          <div><dt>Cheats</dt><dd>Unlock any of the game's 62 cheat codes.</dd></div>
+          <div><dt>Story progress</dt><dd>See your 100% checklist and complete what can be completed from a save in
+            one click.</dd></div>
+          <div><dt>Undo</dt><dd>Remove one area of changes, like the cheats, and keep the rest. Or put the original
+            save back.</dd></div>
+        </dl>
+        <figure>
+          <img src="img/garage.webp" width="1400" height="875" loading="lazy"
+               alt="The Garage screen, listing owned vehicles with options to add vehicles, change plates and fit upgrades.">
+          <img src="img/cheats.webp" width="1400" height="875" loading="lazy"
+               alt="The Cheats screen, a list of the game's cheat codes with a switch to unlock each one.">
+          <figcaption>The Garage and Cheats screens.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="intro">No jailbreak, nothing installed on the console, and your PSN or Microsoft password is never asked
+        for.</p>
+      <ol class="steps">
+        <li><h3>Copy your save to the PC</h3><p>On PS5, the console's own Data Transfer sends it over your home network.
+          On Xbox, it comes from your Xbox cloud storage through the Xbox app.</p></li>
+        <li><h3>Change what you want</h3><p>The original is copied first. Every change is listed before anything is
+          written, and you can take any of them back.</p></li>
+        <li><h3>Send it back</h3><p>The edited save goes back to the PS5, or up to Xbox cloud storage for the console to
+          sync. Start the game and load it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <div class="wrap platforms">
+      <div>
+        <h2>PS5</h2>
+        <p>Pair the PC with your PS5 once, then choose the saves to send. PS5 saves are encrypted by the console, so
+          they're decrypted and encrypted again by GarlicSaves, an online service, with your own sign-in.</p>
+        <p><a href="https://github.com/M4TDOA/LeonidaEditor/blob/main/docs/guide/ps5.md">PS5 step-by-step guide</a></p>
+      </div>
+      <div>
+        <h2>Xbox Series X|S</h2>
+        <p>Sign in to the Xbox app on Windows with the same account as your console. The save is downloaded from your
+          cloud storage, opened on your PC, and uploaded back. Xbox support is marked experimental.</p>
+        <p><a href="https://github.com/M4TDOA/LeonidaEditor/blob/main/docs/guide/xbox.md">Xbox step-by-step guide</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap"><div class="faq">
+      <h2>Questions</h2>
+      <details><summary>Is Leonida Editor free?</summary>
+        <p>Yes. It's free and open source under the GPL-3.0 licence. There's no paid version, no ads and no account.</p></details>
+      <details><summary>Do I need to jailbreak my PS5?</summary>
+        <p>No. It uses the PS5's built-in Data Transfer feature over your home network. Nothing is installed on the
+          console.</p></details>
+      <details><summary>Does it work with GTA Online?</summary>
+        <p>No. It's for story mode saves only. Don't take an edited character online: Rockstar, Sony or Microsoft can
+          act against accounts that do.</p></details>
+      <details><summary>Can it break my save?</summary>
+        <p>Every save is backed up on your PC before it changes, and you can put the original back from the Saves page.
+          Edits marked experimental haven't been confirmed on a console yet, so start with one small change.</p></details>
+      <details><summary>Is it safe to install?</summary>
+        <p>The source code is public, every release is built by GitHub Actions from a tagged commit, and each download
+          has a SHA-256 checksum to check it against. The app doesn't need administrator rights and sends nothing
+          about you anywhere. <a href="https://github.com/M4TDOA/LeonidaEditor/blob/main/docs/HOW-IT-WORKS.md">How saves
+          are moved and kept safe</a>.</p></details>
+      <details><summary>Is there a Mac or Linux version?</summary>
+        <p>Not yet. Windows 10 and 11 only for now. A Mac or Linux version could support PS5, but Xbox needs the Xbox app
+          for Windows.</p></details>
+    </div></div>
+  </section>
+
+  <div class="cta">
+    <div class="wrap">
+      <h2>Get Leonida Editor</h2>
+      <p class="intro">Download the installer, open it, and pick where your save is.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/M4TDOA/LeonidaEditor/releases/latest">Download for Windows</a>
+        <a href="https://github.com/M4TDOA/LeonidaEditor">Source code on GitHub</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Leonida Editor is a fan-made tool and is not affiliated with, endorsed by or made by Rockstar Games, Take-Two
+      Interactive, Sony Interactive Entertainment or Microsoft. Grand Theft Auto, GTA VI, PlayStation, PS5 and Xbox are
+      trademarks of their owners.</p>
+    <p>Free software under the <a href="https://github.com/M4TDOA/LeonidaEditor/blob/main/LICENSE">GPL-3.0</a>.
+      <a href="https://github.com/M4TDOA/LeonidaEditor/blob/main/NOTICE.md">Credits and licences</a>.
+      This page uses no cookies and no tracking.</p>
+  </div>
+</footer>
+
+</body>
+</html>
