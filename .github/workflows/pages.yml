@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      actions: read      # let deploy-pages find the uploaded site in this run
       pages: write       # publish the site
       id-token: write    # prove the upload came from this workflow
     environment:
