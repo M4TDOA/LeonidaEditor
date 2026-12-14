@@ -16,9 +16,10 @@ public static class Shell
         }
         // explorer.exe with the folder as its argument: never ShellExecute on a
         // path that came from elsewhere, which could run a file instead.
-        Process.Start(new ProcessStartInfo
+        // A fixed exe from the Windows folder, with the folder as a list argument.
+        Process.Start(new ProcessStartInfo // nosemgrep: csharp_injection_rule-CommandInjection
         {
-            FileName = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"),
+            FileName = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), // nosemgrep: csharp_injection_rule-CommandInjection
             ArgumentList = { Path.GetFullPath(path) },
             UseShellExecute = false,
         })?.Dispose();
@@ -47,7 +48,8 @@ public static class Shell
             }
         }
 
-        Process.Start(new ProcessStartInfo { FileName = uri.AbsoluteUri, UseShellExecute = true })?.Dispose();
+        // Only an https address on the ExternalLinks allow-list gets here, after the user said yes.
+        Process.Start(new ProcessStartInfo { FileName = uri.AbsoluteUri, UseShellExecute = true })?.Dispose(); // nosemgrep: csharp_injection_rule-CommandInjection
         return true;
     }
 }

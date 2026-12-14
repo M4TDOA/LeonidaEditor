@@ -30,6 +30,12 @@ public partial class App : Application
 
         var window = new MainWindow();
         MainWindow = window;
+        if (Services.Smoke.Folder(e.Args) is { } smoke)
+        {
+            window.Width = 1280;
+            window.Height = 820;
+            window.Loaded += async (_, _) => await Services.Smoke.RunAsync(window, smoke);
+        }
         window.Show();
     }
 
@@ -42,6 +48,7 @@ public partial class App : Application
 
     private void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
+        Services.Smoke.Failures++;
         try
         {
             File.AppendAllText(Path.Combine(AppPaths.Logs, "app.log"), $"{DateTimeOffset.Now:O} {e.Exception}\n");

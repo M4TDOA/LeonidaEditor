@@ -225,7 +225,7 @@ SCREENS = {
 <tr><td>SARC0001</td><td>Story mission 9</td><td>31.2%</td><td>2026-11-19 20:06</td></tr></table>
 {row('edit', 'Open the downloaded saves for editing', 'Then pick an edit page on the left: Saves, Weapons, Garage and more.', ('Edit saves', 'accent'))}
 """),
-    'saves': page('Saves', f"""
+    'saves': page('Saves', """
 <h1>Saves</h1>
 <p class="sub">Change a value, then select Save edits. Nothing reaches your console until you send it back.</p>
 <div class="split"><div class="list">

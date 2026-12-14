@@ -93,9 +93,11 @@ public sealed class EngineHost : IAsyncDisposable
 
     internal ProcessStartInfo BuildStartInfo()
     {
+        // The bundled python.exe from the app's own folder, arguments passed as a list
+        // (no shell, nothing parsed from user input).
         var start = new ProcessStartInfo
         {
-            FileName = _layout.PythonExe,
+            FileName = _layout.PythonExe, // nosemgrep: csharp_injection_rule-CommandInjection
             WorkingDirectory = _layout.EngineRoot,
             UseShellExecute = false,
             CreateNoWindow = true,
