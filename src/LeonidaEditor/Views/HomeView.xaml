@@ -1,0 +1,70 @@
+<UserControl x:Class="LeonidaEditor.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:LeonidaEditor.ViewModels">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel Margin="40,28,40,40" MaxWidth="880" HorizontalAlignment="Left">
+
+      <TextBlock Text="Edit your GTA VI story save" Style="{StaticResource TitleText}" />
+      <TextBlock Style="{StaticResource SecondaryText}" Margin="0,8,0,0" MaxWidth="640" HorizontalAlignment="Left"
+                 Text="Pick where your save is. Leonida Editor copies it to this PC, you change what you want, and it goes back to your console. Your original is backed up first." />
+
+      <TextBlock Text="Where is your save?" Style="{StaticResource SectionHeader}" Margin="0,32,0,8" />
+
+      <!-- PS5 -->
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Set up PS5" Style="{DynamicResource AccentButtonStyle}"
+                  MinWidth="120" Padding="12,5" VerticalAlignment="Center"
+                  Command="{Binding GoCommand}" CommandParameter="{x:Static vm:Page.Ps5}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE7FC;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="PlayStation 5" Style="{StaticResource BodyText}" />
+            <TextBlock Text="{Binding PlatformSummaryPs5}" Style="{StaticResource CaptionText}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <!-- Xbox -->
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Set up Xbox" MinWidth="120" Padding="12,5" VerticalAlignment="Center"
+                  Command="{Binding GoCommand}" CommandParameter="{x:Static vm:Page.Xbox}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE990;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Style="{StaticResource BodyText}">
+              <Run Text="Xbox Series X|S" />
+              <Run Text="  Experimental" Foreground="{DynamicResource SystemFillColorCautionBrush}" FontSize="12" />
+            </TextBlock>
+            <TextBlock Text="{Binding PlatformSummaryXbox}" Style="{StaticResource CaptionText}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <TextBlock Text="Before you start" Style="{StaticResource SectionHeader}" Margin="0,32,0,8" />
+      <Grid MaxWidth="680" HorizontalAlignment="Left">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="28" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="&#xE72E;" Style="{StaticResource Icon}" VerticalAlignment="Top" Margin="0,2,0,0" />
+        <TextBlock Grid.Column="1" Style="{StaticResource SecondaryText}" Margin="0,0,0,12"
+                   Text="Every save is backed up on this PC before anything changes. You can put the original back from the Saves page." />
+
+        <TextBlock Grid.Row="1" Text="&#xE946;" Style="{StaticResource Icon}" VerticalAlignment="Top" Margin="0,2,0,0" />
+        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource SecondaryText}" Margin="0,0,0,12"
+                   Text="Start small. Change one thing, send it back, and check it loads in the game before you change more." />
+
+        <TextBlock Grid.Row="2" Text="&#xE774;" Style="{StaticResource Icon}" VerticalAlignment="Top" Margin="0,2,0,0" />
+        <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource SecondaryText}"
+                   Text="PS5 saves are decrypted and re-encrypted by GarlicSaves, an online service. Your save and PSN account ID are sent to it. Xbox saves go through Microsoft's cloud storage with the Xbox app's sign-in." />
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

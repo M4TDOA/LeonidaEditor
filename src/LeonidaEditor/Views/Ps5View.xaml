@@ -1,0 +1,237 @@
+<UserControl x:Class="LeonidaEditor.Views.Ps5View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:LeonidaEditor.ViewModels"
+             xmlns:v="clr-namespace:LeonidaEditor.Views">
+  <UserControl.Resources>
+    <vm:VisibleWhenSetConverter x:Key="VisibleWhenSet" />
+    <vm:VisibleWhenEmptyConverter x:Key="VisibleWhenEmpty" />
+  </UserControl.Resources>
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel Margin="40,28,40,40" MaxWidth="880" HorizontalAlignment="Left">
+
+      <TextBlock Text="PlayStation 5" Style="{StaticResource TitleText}" />
+      <TextBlock Style="{StaticResource SecondaryText}" Margin="0,8,0,24" MaxWidth="640" HorizontalAlignment="Left"
+                 Text="Your PS5 sends its save to this PC with its own Data Transfer feature. No jailbreak, nothing installed on the console. The PC and the PS5 need to be on the same home network." />
+
+      <v:StepIndicator ItemsSource="{Binding Steps}" Margin="0,0,0,8" />
+
+      <!-- GarlicSaves -->
+      <TextBlock Text="Decryption service" Style="{StaticResource SectionHeader}" />
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Content="Sign in" Style="{DynamicResource AccentButtonStyle}" MinWidth="120" Padding="12,5"
+                    Command="{Binding SignInCommand}"
+                    Visibility="{Binding SignedIn, Converter={StaticResource VisibleWhenEmpty}}" />
+          </StackPanel>
+          <TextBlock DockPanel.Dock="Left" Text="&#xE77B;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="GarlicSaves" Style="{StaticResource BodyText}" />
+            <TextBlock Style="{StaticResource CaptionText}" Text="{Binding SignedInText}"
+                       Visibility="{Binding SignedIn, Converter={StaticResource BoolToVisibility}}" />
+            <TextBlock Style="{StaticResource CaptionText}"
+                       Visibility="{Binding SignedIn, Converter={StaticResource VisibleWhenEmpty}}"
+                       Text="PS5 saves are encrypted with a key that stays on the console. GarlicSaves decrypts them for editing and encrypts them again for your account." />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <!-- Sign-in code, shown while signing in -->
+      <Border Style="{StaticResource SettingRow}" Visibility="{Binding SignInCode, Converter={StaticResource VisibleWhenSet}}">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Content="Open sign-in page" Style="{DynamicResource AccentButtonStyle}" MinWidth="120" Padding="12,5"
+                    Command="{Binding OpenSignInPageCommand}" />
+            <Button Content="Cancel" MinWidth="88" Padding="12,5" Margin="8,0,0,0" Command="{Binding CancelSignInCommand}" />
+          </StackPanel>
+          <StackPanel VerticalAlignment="Center" Margin="44,0,16,0">
+            <TextBlock Text="Enter this code on the sign-in page" Style="{StaticResource CaptionText}" />
+            <TextBox Text="{Binding SignInCode, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                     FontFamily="{StaticResource DisplayFont}" FontSize="28" FontWeight="SemiBold" Padding="0"
+                     AutomationProperties.Name="Sign-in code" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <!-- Console -->
+      <TextBlock Text="Your PS5" Style="{StaticResource SectionHeader}" />
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Content="Search the network" MinWidth="120" Padding="12,5" Command="{Binding SearchCommand}" />
+            <Button Content="Use last PS5" MinWidth="120" Padding="12,5" Margin="8,0,0,0" Command="{Binding UseLastCommand}" />
+          </StackPanel>
+          <TextBlock DockPanel.Dock="Left" Text="&#xE7FC;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="{Binding ConsoleText}" Style="{StaticResource BodyText}" />
+            <TextBlock Style="{StaticResource CaptionText}" Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                       Visibility="{Binding ConsoleOnOtherSubnet, Converter={StaticResource BoolToVisibility}}"
+                       Text="This PS5 is on a different network from this PC. Data Transfer may not reach it." />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <!-- Search results -->
+      <ItemsControl ItemsSource="{Binding Found}" Focusable="False">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Style="{StaticResource SettingRow}" MinHeight="52">
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Use this PS5" MinWidth="120" Padding="12,5" Command="{Binding UseCommand}" />
+                <TextBlock VerticalAlignment="Center" Margin="44,0,16,0" Style="{StaticResource BodyText}">
+                  <Run Text="{Binding Name, Mode=OneWay}" /><Run Text=" at " /><Run Text="{Binding Host, Mode=OneWay}" />
+                </TextBlock>
+              </DockPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <TextBlock Style="{StaticResource CaptionText}" Margin="44,0,0,8"
+                 Visibility="{Binding NothingFound, Converter={StaticResource BoolToVisibility}}"
+                 Text="No PS5 answered. Check it's on (not in rest mode) and on the same network, or enter its IP address below. You'll find it on the PS5 under Settings > Network > Connection Status." />
+
+      <Border Style="{StaticResource SettingRow}" MinHeight="52">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Use this address" MinWidth="120" Padding="12,5" Command="{Binding UseHostCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="Or enter its IP address" Style="{StaticResource BodyText}"
+                     VerticalAlignment="Center" Margin="44,0,16,0" />
+          <TextBox Text="{Binding HostInput, UpdateSourceTrigger=PropertyChanged}" MaxWidth="220" HorizontalAlignment="Right"
+                   Margin="0,0,8,0" VerticalAlignment="Center" MinWidth="180"
+                   AutomationProperties.Name="PS5 IP address" ToolTip="For example 192.168.1.20" />
+        </DockPanel>
+      </Border>
+
+      <!-- Transfer -->
+      <TextBlock Text="Move your save" Style="{StaticResource SectionHeader}" />
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Pair" MinWidth="120" Padding="12,5" VerticalAlignment="Center" Command="{Binding PairCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE71B;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Pair with the PS5" Style="{StaticResource BodyText}" />
+            <TextBlock Style="{StaticResource CaptionText}"
+                       Text="Once per console and system software version. Open Data Transfer on the PS5 when asked." />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Download saves" Style="{DynamicResource AccentButtonStyle}" MinWidth="120" Padding="12,5"
+                  VerticalAlignment="Center" Command="{Binding DownloadCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE896;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Copy your GTA VI saves to this PC" Style="{StaticResource BodyText}" />
+            <TextBlock Style="{StaticResource CaptionText}" Text="They're backed up, then decrypted so you can edit them." />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Edit saves" MinWidth="120" Padding="12,5" VerticalAlignment="Center" Command="{Binding EditCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE70F;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Edit your saves" Style="{StaticResource BodyText}" />
+            <TextBlock Style="{StaticResource CaptionText}" Text="Money, weapons, vehicles, teleport, player, cheats and more." />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Send back to PS5" Style="{DynamicResource AccentButtonStyle}" MinWidth="120" Padding="12,5"
+                  VerticalAlignment="Center" Command="{Binding SendBackCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE898;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Put the edited save on your PS5" Style="{StaticResource BodyText}" />
+            <TextBlock Style="{StaticResource CaptionText}"
+                       Text="Your save is packed and checked before you change anything on the PS5." />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <!-- Several PS5 accounts have a save: which one -->
+      <Border Style="{StaticResource SettingRow}" Visibility="{Binding ChoosingAccount, Converter={StaticResource BoolToVisibility}}"
+              AutomationProperties.Name="Choose the PS5 account">
+        <StackPanel>
+          <TextBlock Text="Which account's save do you want to edit?" Style="{StaticResource BodyStrongText}" />
+          <TextBlock Text="{Binding AccountQuestion}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,4,0,8" />
+          <ItemsControl ItemsSource="{Binding Accounts}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Button Content="{Binding Label}" Command="{Binding ChooseCommand}" Style="{DynamicResource AccentButtonStyle}"
+                        MinWidth="140" Padding="12,5" Margin="0,0,8,8" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <!-- Send back, step by step -->
+      <Border Style="{StaticResource SettingRow}" Visibility="{Binding SendOpen, Converter={StaticResource BoolToVisibility}}"
+              AutomationProperties.Name="Send back to PS5">
+        <StackPanel>
+          <TextBlock Text="1. Get your save ready" Style="{StaticResource BodyStrongText}" />
+          <DockPanel Margin="0,4,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button Content="{Binding PackText}" MinWidth="120" Padding="12,5" Command="{Binding PackCommand}"
+                      Visibility="{Binding ShowPack, Converter={StaticResource BoolToVisibility}}" />
+              <Button Content="Check again" MinWidth="120" Padding="12,5" Command="{Binding RecheckCommand}"
+                      Visibility="{Binding ShowRecheck, Converter={StaticResource BoolToVisibility}}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,16,0" AutomationProperties.LiveSetting="Polite">
+              <TextBlock Text="{Binding GateTitle}" Style="{StaticResource BodyText}" />
+              <TextBlock Text="{Binding GateText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+            </StackPanel>
+          </DockPanel>
+
+          <StackPanel Margin="0,16,0,0" Visibility="{Binding GateReady, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="2. Read this first" Style="{StaticResource BodyStrongText}" />
+            <CheckBox Margin="0,6,0,0" IsChecked="{Binding Understood}">
+              <TextBlock Text="{Binding UnderstandText}" TextWrapping="Wrap" />
+            </CheckBox>
+          </StackPanel>
+
+          <StackPanel Margin="0,16,0,0" Visibility="{Binding DeleteStepVisible, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="3. Delete the GTA VI save on your PS5, now" Style="{StaticResource BodyStrongText}" />
+            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,4,0,0"
+                       Text="Settings › Saved Data and Game/App Settings › Saved Data (PS5) › Upload or Delete from Console Storage › Delete › Grand Theft Auto VI" />
+            <CheckBox Margin="0,6,0,0" IsChecked="{Binding Deleted}" Content="I deleted the GTA VI save on my PS5" />
+          </StackPanel>
+
+          <StackPanel Margin="0,16,0,0" Visibility="{Binding GateReady, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="4. Send it" Style="{StaticResource BodyStrongText}" />
+            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,4,0,8"
+                       Text="Select Send save to PS5, then on the PS5: Settings › System › System Software › Data Transfer, pick Leonida Editor, and choose Start Transfer." />
+            <StackPanel Orientation="Horizontal">
+              <Button Content="Send save to PS5" Style="{DynamicResource AccentButtonStyle}" MinWidth="160" Padding="12,5" Command="{Binding SendCommand}" />
+              <Button Content="Close" MinWidth="88" Padding="12,5" Margin="8,0,0,0" Command="{Binding CloseSendCommand}" />
+            </StackPanel>
+          </StackPanel>
+
+          <Expander Header="If sending doesn't work" Margin="0,16,0,0">
+            <StackPanel Margin="0,6,0,0">
+              <CheckBox IsChecked="{Binding Ipv4}" Content="Send over IPv4"
+                        ToolTip="For a PS5 that reaches the transfer screen but never starts receiving." />
+              <CheckBox IsChecked="{Binding MainIpv6}" Content="Send over this PC's main IPv6 address" Margin="0,6,0,0"
+                        ToolTip="For a PS5 Pro that stalls at the start of the transfer." />
+              <CheckBox IsChecked="{Binding Overwrite}" Margin="0,6,0,0"
+                        ToolTip="Experimental. Tries to replace the save without deleting it first. Your original and a backup stay on this PC.">
+                <TextBlock TextWrapping="Wrap" Text="Try replacing without deleting the save on the PS5 (experimental)" />
+              </CheckBox>
+            </StackPanel>
+          </Expander>
+
+          <DockPanel Margin="0,16,0,0">
+            <Button DockPanel.Dock="Right" Content="Undo all edits" MinWidth="120" Padding="12,5" Command="{Binding UndoAllCommand}" />
+            <TextBlock Style="{StaticResource CaptionText}" VerticalAlignment="Center" TextWrapping="Wrap"
+                       Text="Changed your mind? Put every save back the way it was downloaded." />
+          </DockPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

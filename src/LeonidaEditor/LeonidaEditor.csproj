@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Windows 10 1809 and later, Windows 11 -->
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>LeonidaEditor</RootNamespace>
+    <AssemblyName>LeonidaEditor</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <!-- x64 only for now: the engine's cryptography pin has no Windows ARM64 wheel.
+         ARM64 PCs run the x64 build through Windows 11's x64 emulation. -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+
+    <!-- Releases are published self-contained per architecture by build/build.ps1
+         (no .NET install needed on the user's PC). -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+    <!-- The built-in Fluent theme (ThemeMode) is marked experimental in .NET 10 -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <!-- Compiler warnings still fail the build. Analyzer (CAxxxx) warnings are
+         reported but don't fail this project yet; turn this back on once the
+         first Windows CI build is clean. LeonidaEditor.Core is fully strict. -->
+    <CodeAnalysisTreatWarningsAsErrors>false</CodeAnalysisTreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LeonidaEditor.Core\LeonidaEditor.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+
+</Project>

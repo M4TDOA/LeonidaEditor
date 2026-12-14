@@ -1,0 +1,58 @@
+<UserControl x:Class="LeonidaEditor.Views.TeleportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:LeonidaEditor.Views">
+  <DockPanel Margin="40,28,40,24">
+    <StackPanel DockPanel.Dock="Top" MaxWidth="880" HorizontalAlignment="Left">
+      <v:EditHeader Title="Teleport"
+                    Description="Choose where you start when you load this save. Only the place you load in changes; your progress stays the same." />
+
+      <Border Style="{StaticResource MessageBar}" Margin="0,8,0,8"
+              Background="{DynamicResource SystemFillColorCautionBackgroundBrush}">
+        <DockPanel>
+          <TextBlock Text="&#xE7BA;" Style="{StaticResource Icon}" VerticalAlignment="Top" Margin="0,2,12,0"
+                     Foreground="{DynamicResource SystemFillColorCautionBrush}" />
+          <TextBlock Style="{StaticResource BodyText}"
+                     Text="Experimental. The places come from game-written saves and checked ground, but moving the load-in point hasn't been tested on every console." />
+        </DockPanel>
+      </Border>
+
+      <Border Style="{StaticResource SettingRow}" MinHeight="52">
+        <DockPanel>
+          <ComboBox DockPanel.Dock="Right" MinWidth="200" VerticalAlignment="Center"
+                    ItemsSource="{Binding Areas}" SelectedItem="{Binding Area}" AutomationProperties.Name="Area" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE707;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <TextBlock Text="{Binding WhereText}" Style="{StaticResource BodyText}" VerticalAlignment="Center" Margin="0,0,16,0" />
+        </DockPanel>
+      </Border>
+    </StackPanel>
+
+    <ListBox ItemsSource="{Binding Spots}" MaxWidth="880" HorizontalAlignment="Left" Margin="0,8,0,0"
+             Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+             VirtualizingPanel.IsVirtualizing="True" AutomationProperties.Name="Places">
+      <ListBox.ItemContainerStyle>
+        <Style TargetType="ListBoxItem">
+          <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+          <Setter Property="Padding" Value="0" />
+          <Setter Property="Focusable" Value="False" />
+        </Style>
+      </ListBox.ItemContainerStyle>
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" Padding="12,8">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Content="Load in here" MinWidth="120" Padding="12,5" Command="{Binding GoCommand}"
+                      AutomationProperties.Name="{Binding AccessibleName}" />
+              <TextBlock DockPanel.Dock="Right" Text="{Binding Status}" Style="{StaticResource CaptionText}"
+                         VerticalAlignment="Center" Margin="0,0,16,0" />
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding Label}" Style="{StaticResource BodyText}" />
+                <TextBlock Text="{Binding Detail}" Style="{StaticResource CaptionText}" />
+              </StackPanel>
+            </DockPanel>
+          </Border>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</UserControl>

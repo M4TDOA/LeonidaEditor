@@ -1,0 +1,136 @@
+<UserControl x:Class="LeonidaEditor.Views.SavesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:LeonidaEditor.ViewModels">
+  <UserControl.Resources>
+    <vm:VisibleWhenSetConverter x:Key="VisibleWhenSet" />
+    <vm:VisibleWhenEmptyConverter x:Key="VisibleWhenEmpty" />
+
+    <!-- One editable number: label, value box with its limit, and a quick-fill button -->
+    <DataTemplate x:Key="ValueRowTemplate" DataType="{x:Type vm:ValueRow}">
+      <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" Padding="0,10">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="{Binding Label}" Style="{StaticResource BodyText}" />
+            <TextBlock Text="{Binding MaxText}" Style="{StaticResource CaptionText}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" TextAlignment="Right"
+                     AutomationProperties.Name="{Binding Label}" AutomationProperties.HelpText="{Binding MaxText}" />
+            <TextBlock Text="{Binding Error}" Style="{StaticResource CaptionText}" Margin="0,4,0,0"
+                       Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                       Visibility="{Binding Error, Converter={StaticResource VisibleWhenSet}}" />
+          </StackPanel>
+          <Button Grid.Column="2" Content="Max" MinWidth="64" Padding="12,5" Margin="8,0,0,0" VerticalAlignment="Top"
+                  Command="{Binding SetMaxCommand}" AutomationProperties.Name="{Binding MaxText}" />
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Grid Margin="40,28,40,24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <StackPanel>
+      <TextBlock Text="Saves" Style="{StaticResource TitleText}" />
+      <TextBlock Text="{Binding NextStepText}" Style="{StaticResource SecondaryText}" Margin="0,8,0,20" />
+    </StackPanel>
+
+    <!-- Nothing open yet -->
+    <StackPanel Grid.Row="1" MaxWidth="520" HorizontalAlignment="Left"
+                Visibility="{Binding HasSaves, Converter={StaticResource VisibleWhenEmpty}}">
+      <TextBlock Text="No save is open" Style="{StaticResource SubtitleText}" />
+      <TextBlock Style="{StaticResource SecondaryText}" Margin="0,8,0,0"
+                 Text="Download your saves from the PS5 or Xbox page first. They show up here, ready to edit." />
+    </StackPanel>
+
+    <Grid Grid.Row="1" Visibility="{Binding HasSaves, Converter={StaticResource BoolToVisibility}}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="280" />
+        <ColumnDefinition Width="32" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <!-- Save list -->
+      <ListBox ItemsSource="{Binding Slots}" SelectedItem="{Binding Selected}"
+               Background="Transparent" BorderThickness="0"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Saves">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Margin="4,8" AutomationProperties.Name="{Binding Title}">
+              <TextBlock Text="{Binding Title}" Style="{StaticResource BodyText}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+              <TextBlock Text="{Binding Detail}" Style="{StaticResource CaptionText}" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <!-- Selected save -->
+      <DockPanel Grid.Column="2" DataContext="{Binding Selected}"
+                 Visibility="{Binding Converter={StaticResource VisibleWhenSet}}">
+        <!-- Actions stay visible at the bottom -->
+        <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                Padding="0,16,0,0" Margin="0,8,0,0">
+          <DockPanel>
+            <Button DockPanel.Dock="Left" Content="Undo all edits" MinWidth="120" Padding="12,5"
+                    Command="{Binding DataContext.RestoreCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    ToolTip="Put this save's original back" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button Content="Discard" MinWidth="88" Padding="12,5"
+                      Command="{Binding DataContext.DiscardCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+              <Button Content="Save edits" Style="{DynamicResource AccentButtonStyle}" MinWidth="120" Padding="12,5" Margin="8,0,0,0"
+                      Command="{Binding DataContext.SaveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel MaxWidth="640" HorizontalAlignment="Left">
+            <TextBlock Text="{Binding Title}" Style="{StaticResource SubtitleText}" />
+            <TextBlock Text="{Binding Detail}" Style="{StaticResource CaptionText}" Margin="0,2,0,0" />
+
+            <TextBlock Style="{StaticResource SecondaryText}" Margin="0,16,0,0"
+                       Visibility="{Binding CanEdit, Converter={StaticResource VisibleWhenEmpty}}"
+                       Text="This save is still being decrypted. It can be edited once that finishes." />
+
+            <TextBlock Text="Money" Style="{StaticResource SectionHeader}"
+                       Visibility="{Binding HasMoney, Converter={StaticResource BoolToVisibility}}" />
+            <ItemsControl ItemsSource="{Binding Money}" ItemTemplate="{StaticResource ValueRowTemplate}"
+                          IsEnabled="{Binding CanEdit}" Focusable="False" />
+
+            <TextBlock Text="Ammo" Style="{StaticResource SectionHeader}"
+                       Visibility="{Binding HasAmmo, Converter={StaticResource BoolToVisibility}}" />
+            <ItemsControl ItemsSource="{Binding Ammo}" ItemTemplate="{StaticResource ValueRowTemplate}"
+                          IsEnabled="{Binding CanEdit}" Focusable="False" />
+
+            <!-- Every change from every edit page, waiting to be sent -->
+            <TextBlock Text="Waiting to be sent" Style="{StaticResource SectionHeader}"
+                       Visibility="{Binding HasChangesPending, Converter={StaticResource BoolToVisibility}}" />
+            <TextBlock Style="{StaticResource CaptionText}" Margin="0,0,0,8"
+                       Visibility="{Binding HasChangesPending, Converter={StaticResource BoolToVisibility}}"
+                       Text="Changes from every page for this save. Send them from the PS5 or Xbox page, or select Undo all edits to drop them." />
+            <ItemsControl ItemsSource="{Binding Changes}" Focusable="False" AutomationProperties.Name="Changes waiting to be sent">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <DockPanel Margin="0,2">
+                    <TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,10,0"
+                               Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                    <TextBlock Text="{Binding}" Style="{StaticResource BodyText}" />
+                  </DockPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Grid>
+  </Grid>
+</UserControl>

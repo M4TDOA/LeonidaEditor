@@ -1,0 +1,43 @@
+name: Something doesn't work
+description: A bug in Leonida Editor's app, install or flow
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Save editing problems (a value that won't change, a save that won't load) usually come from the engine.
+        Check [Save Garage's issues](https://github.com/NotHGM/save-garage/issues) too.
+        **Never attach files from `%LOCALAPPDATA%\LeonidaEditor\engine-data` or `xbox`. They hold sign-ins and account IDs.**
+  - type: input
+    id: version
+    attributes:
+      label: Leonida Editor version
+      description: Settings > About
+      placeholder: 0.1.0 with engine 1.60.1
+    validations:
+      required: true
+  - type: dropdown
+    id: console
+    attributes:
+      label: Console
+      options: [PS5, Xbox Series X|S, Not console-related]
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Steps to reproduce help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log
+      description: From Settings > Logs > Open folder, the end of engine.log and app.log. Remove anything personal first.
+      render: text

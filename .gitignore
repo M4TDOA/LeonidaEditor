@@ -1,0 +1,31 @@
+# Build output
+bin/
+obj/
+out/
+artifacts/
+publish/
+*.user
+*.suo
+.vs/
+.idea/
+TestResults/
+
+# Bundled runtime fetched by build/fetch-python.ps1 (never committed)
+build/cache/
+build/python/
+
+# Signing material: keep certificates and keys out of the repo
+*.pfx
+*.p12
+*.snk
+*.pem
+*.key
+
+# Runtime data. Never commit these: they hold sign-ins, cookies,
+# Xbox account IDs and keys, and copies of your saves.
+SaveGarage/
+LeonidaEditor-data/
+**/EBWebView/
+**/xbox-cloud/
+**/xbox/keys.json
+*.log

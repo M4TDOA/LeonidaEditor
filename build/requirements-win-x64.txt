@@ -1,0 +1,11 @@
+# Engine packages for the bundled Windows Python (CPython 3.14, win_amd64).
+# Exact wheels with SHA-256 hashes: pip refuses anything else (--require-hashes).
+# Regenerate when the engine's requirements.txt changes: see docs/BUILDING.md, "Updating the engine".
+cffi==2.1.1 \
+    --hash=sha256:3222ba5d678f80a030e6afbcc33dc1ae5cb45facabb61cee2c7016b8432fde48
+cryptography==44.0.3 \
+    --hash=sha256:5d186f32e52e66994dce4f766884bcb9c68b8da62d61d9d215bfe5fb56d21334
+psutil==7.2.2 \
+    --hash=sha256:eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988
+pycparser==3.12 \
+    --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e

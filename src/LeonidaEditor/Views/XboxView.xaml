@@ -1,0 +1,129 @@
+<UserControl x:Class="LeonidaEditor.Views.XboxView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:LeonidaEditor.ViewModels"
+             xmlns:v="clr-namespace:LeonidaEditor.Views">
+  <UserControl.Resources>
+    <vm:VisibleWhenSetConverter x:Key="VisibleWhenSet" />
+    <vm:VisibleWhenEmptyConverter x:Key="VisibleWhenEmpty" />
+  </UserControl.Resources>
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel Margin="40,28,40,40" MaxWidth="880" HorizontalAlignment="Left">
+
+      <TextBlock Text="Xbox Series X|S" Style="{StaticResource TitleText}" />
+      <TextBlock Style="{StaticResource SecondaryText}" Margin="0,8,0,16" MaxWidth="640" HorizontalAlignment="Left"
+                 Text="Xbox consoles don't allow copying saves directly. Leonida Editor downloads your GTA VI cloud save through the Xbox app on this PC, and the console picks up the edited save the next time it syncs." />
+
+      <!-- Experimental notice -->
+      <Border Style="{StaticResource MessageBar}" Margin="0,0,0,24"
+              Background="{DynamicResource SystemFillColorCautionBackgroundBrush}">
+        <DockPanel>
+          <TextBlock Text="&#xE7BA;" Style="{StaticResource Icon}" Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                     VerticalAlignment="Top" Margin="0,2,12,0" />
+          <TextBlock Style="{StaticResource BodyText}"
+                     Text="Experimental. Players have used it on Xbox Series X|S, but it hasn't been fully tested yet. Keep the backups until you've checked your save loads." />
+        </DockPanel>
+      </Border>
+
+      <!-- Not on Windows / no Xbox support -->
+      <TextBlock Style="{StaticResource BodyText}" Margin="0,0,0,16"
+                 Visibility="{Binding Supported, Converter={StaticResource VisibleWhenEmpty}}"
+                 Text="Xbox cloud saves need Windows 10 or 11 with the Xbox app installed and signed in." />
+
+      <StackPanel Visibility="{Binding Supported, Converter={StaticResource BoolToVisibility}}">
+        <v:StepIndicator ItemsSource="{Binding Steps}" Margin="0,0,0,8" />
+
+        <TextBlock Text="Account" Style="{StaticResource SectionHeader}" />
+        <Border Style="{StaticResource SettingRow}">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button Content="Open Xbox app" MinWidth="120" Padding="12,5" Command="{Binding OpenXboxAppCommand}" />
+              <Button Content="Check account" Style="{DynamicResource AccentButtonStyle}" MinWidth="120" Padding="12,5" Margin="8,0,0,0"
+                      Command="{Binding CheckAccountCommand}" />
+            </StackPanel>
+            <TextBlock DockPanel.Dock="Left" Text="&#xE77B;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+              <TextBlock Text="{Binding AccountText}" Style="{StaticResource BodyText}" />
+              <TextBlock Style="{StaticResource CaptionText}"
+                         Text="Sign in to the Xbox app with the account that plays GTA VI, then check it here. Leonida Editor never sees your password." />
+              <TextBlock Style="{StaticResource CaptionText}" Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                         Visibility="{Binding GameMissing, Converter={StaticResource BoolToVisibility}}"
+                         Text="GTA VI wasn't found on this account. If you play on a different account, switch accounts in the Xbox app and check again." />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+        <Border Style="{StaticResource SettingRow}">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Content="Use this account" MinWidth="120" Padding="12,5" VerticalAlignment="Center"
+                    Command="{Binding ConnectCommand}" />
+            <TextBlock DockPanel.Dock="Left" Text="&#xE71B;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+              <TextBlock Text="Connect to cloud saves" Style="{StaticResource BodyText}" />
+              <TextBlock Style="{StaticResource CaptionText}" Text="You confirm the account before anything is read or written." />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <TextBlock Text="Saves" Style="{StaticResource SectionHeader}" />
+        <Border Style="{StaticResource SettingRow}">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button Content="Open folder" MinWidth="100" Padding="12,5" Command="{Binding OpenFolderCommand}" />
+              <Button Content="Download saves" Style="{DynamicResource AccentButtonStyle}" MinWidth="120" Padding="12,5" Margin="8,0,0,0"
+                      Command="{Binding DownloadCommand}" />
+            </StackPanel>
+            <TextBlock DockPanel.Dock="Left" Text="&#xE896;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+              <TextBlock Text="Copy your cloud saves to this PC" Style="{StaticResource BodyText}" />
+              <TextBlock Style="{StaticResource CaptionText}" Text="Each download is kept, with checksums, so it can be put back later." />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <!-- Downloaded saves -->
+        <ListView ItemsSource="{Binding Saves}" Margin="0,4,0,4" BorderThickness="0" Background="Transparent"
+                  Visibility="{Binding Saves, Converter={StaticResource VisibleWhenSet}}"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Downloaded Xbox saves">
+          <ListView.View>
+            <GridView AllowsColumnReorder="False">
+              <GridViewColumn Header="Slot" Width="110" DisplayMemberBinding="{Binding Slot}" />
+              <GridViewColumn Header="Mission" Width="340" DisplayMemberBinding="{Binding Title}" />
+              <GridViewColumn Header="Completion" Width="110" DisplayMemberBinding="{Binding PercentText}" />
+              <GridViewColumn Header="Saved" Width="180" DisplayMemberBinding="{Binding SavedText}" />
+            </GridView>
+          </ListView.View>
+        </ListView>
+
+        <Border Style="{StaticResource SettingRow}">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Content="Edit saves" MinWidth="120" Padding="12,5" VerticalAlignment="Center"
+                    Command="{Binding OpenInEditorCommand}" />
+            <TextBlock DockPanel.Dock="Left" Text="&#xE70F;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+              <TextBlock Text="Open the downloaded saves for editing" Style="{StaticResource BodyText}" />
+              <TextBlock Style="{StaticResource CaptionText}" Text="Then pick an edit page on the left: Saves, Weapons, Garage and more." />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <TextBlock Text="Send back" Style="{StaticResource SectionHeader}" />
+        <Border Style="{StaticResource SettingRow}">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button Content="Undo last send" MinWidth="120" Padding="12,5" Command="{Binding UndoSendCommand}" />
+              <Button Content="Send to Xbox cloud" Style="{DynamicResource AccentButtonStyle}" MinWidth="120" Padding="12,5" Margin="8,0,0,0"
+                      Command="{Binding SendCommand}" />
+            </StackPanel>
+            <TextBlock DockPanel.Dock="Left" Text="&#xE898;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+              <TextBlock Text="{Binding PendingText}" Style="{StaticResource BodyText}" />
+              <TextBlock Text="{Binding TransferText}" Style="{StaticResource CaptionText}"
+                         Visibility="{Binding TransferText, Converter={StaticResource VisibleWhenSet}}" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

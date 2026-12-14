@@ -1,0 +1,123 @@
+<Window x:Class="LeonidaEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:LeonidaEditor.ViewModels"
+        Title="Leonida Editor: GTA VI save editor for Xbox and PS5"
+        Width="1180" Height="780" MinWidth="920" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="{StaticResource TextFont}" FontSize="14"
+        Icon="pack://application:,,,/Assets/app.ico">
+
+  <Window.Resources>
+    <vm:VisibleWhenSetConverter x:Key="VisibleWhenSet" />
+    <vm:VisibleWhenEmptyConverter x:Key="VisibleWhenEmpty" />
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="240" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <!-- Navigation pane -->
+    <DockPanel Margin="8,12,8,12">
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,4,0,16">
+        <Image Source="pack://application:,,,/Assets/app.ico" Width="20" Height="20" />
+        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+          <TextBlock Text="Leonida Editor" Style="{StaticResource BodyStrongText}" />
+          <TextBlock Text="GTA VI save editor for Xbox and PS5" Style="{StaticResource CaptionText}" />
+        </StackPanel>
+      </StackPanel>
+
+      <!-- Engine status at the bottom of the pane -->
+      <StackPanel DockPanel.Dock="Bottom" Margin="12,8,8,0">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse x:Name="StatusDot" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
+                   Fill="{DynamicResource SystemFillColorCautionBrush}" />
+          <TextBlock Text="{Binding EngineStatus}" Style="{StaticResource CaptionText}" />
+        </StackPanel>
+        <TextBlock Style="{StaticResource CaptionText}" Margin="16,2,0,0"
+                   Visibility="{Binding EngineVersion, Converter={StaticResource VisibleWhenSet}}">
+          <Run Text="Engine" /> <Run Text="{Binding EngineVersion, Mode=OneWay}" />
+        </TextBlock>
+      </StackPanel>
+
+      <ListBox ItemsSource="{Binding Nav}" SelectedItem="{Binding SelectedNav}"
+               ItemContainerStyle="{StaticResource NavItem}"
+               Background="Transparent" BorderThickness="0"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+               AutomationProperties.Name="Pages">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Orientation="Horizontal" AutomationProperties.Name="{Binding Label}">
+              <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" Width="20" />
+              <TextBlock Text="{Binding Label}" Margin="12,0,0,0" Style="{StaticResource BodyText}" VerticalAlignment="Center" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+
+    <!-- Content layer: the raised surface Windows 11 apps put their pages on -->
+    <Border Grid.Column="1" Margin="0,8,0,0" CornerRadius="8,0,0,0" BorderThickness="1,1,0,0"
+            Background="{DynamicResource LayerFillColorDefaultBrush}"
+            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Message bar -->
+        <Border x:Name="MessageBorder" Style="{StaticResource MessageBar}" Margin="24,16,24,0"
+                Visibility="{Binding Message, Converter={StaticResource VisibleWhenSet}}"
+                AutomationProperties.LiveSetting="Polite">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Content="&#xE711;" FontFamily="{StaticResource IconFont}" FontSize="12"
+                    Padding="8" Command="{Binding DismissMessageCommand}" AutomationProperties.Name="Close message"
+                    ToolTip="Close" VerticalAlignment="Top" />
+            <TextBlock x:Name="MessageIcon" Text="&#xE946;" Style="{StaticResource Icon}" VerticalAlignment="Top"
+                       Margin="0,2,12,0" />
+            <TextBlock Text="{Binding Message}" Style="{StaticResource BodyText}" VerticalAlignment="Center" Margin="0,0,12,0" />
+          </DockPanel>
+        </Border>
+
+        <!-- Running task -->
+        <Border Grid.Row="1" Style="{StaticResource MessageBar}" Margin="24,12,24,0"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                Visibility="{Binding JobVisible, Converter={StaticResource BoolToVisibility}}"
+                AutomationProperties.LiveSetting="Polite">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Content="Cancel" Style="{StaticResource ActionButton}" MinWidth="88"
+                    Command="{Binding CancelJobCommand}" Margin="16,0,0,0" />
+            <StackPanel>
+              <TextBlock Text="{Binding JobTitle}" Style="{StaticResource BodyStrongText}" />
+              <TextBlock Text="{Binding JobStage}" Style="{StaticResource SecondaryText}" Margin="0,2,0,8"
+                         Visibility="{Binding JobStage, Converter={StaticResource VisibleWhenSet}}" />
+              <ProgressBar Height="4" Minimum="0" Maximum="100"
+                           Value="{Binding JobFraction, Mode=OneWay}" IsIndeterminate="{Binding JobIndeterminate, Mode=OneWay}"
+                           AutomationProperties.Name="{Binding JobTitle}" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <!-- Engine failed to start -->
+        <StackPanel Grid.Row="2" Margin="40" MaxWidth="560" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Visibility="{Binding StartError, Converter={StaticResource VisibleWhenSet}}">
+          <TextBlock Text="The editing engine isn't running" Style="{StaticResource SubtitleText}" />
+          <TextBlock Text="{Binding StartError}" Style="{StaticResource SecondaryText}" Margin="0,8,0,16" />
+          <StackPanel Orientation="Horizontal">
+            <Button Content="Try again" Style="{DynamicResource AccentButtonStyle}" MinWidth="120" Padding="12,5"
+                    Command="{Binding RetryStartCommand}" />
+            <Button Content="Open logs folder" MinWidth="120" Padding="12,5" Margin="8,0,0,0"
+                    Command="{Binding Settings.OpenLogsFolderCommand}" />
+          </StackPanel>
+        </StackPanel>
+
+        <ContentControl x:Name="PageHost" Grid.Row="2" Focusable="False" IsTabStop="False"
+                        Visibility="{Binding StartError, Converter={StaticResource VisibleWhenEmpty}}" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

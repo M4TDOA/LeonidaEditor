@@ -1,0 +1,113 @@
+<UserControl x:Class="LeonidaEditor.Views.PlayerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:LeonidaEditor.Views">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel Margin="40,28,40,40" MaxWidth="880" HorizontalAlignment="Left">
+      <v:EditHeader Title="Player"
+                    Description="Health, armour, skills and fitness for Lucia and Jason, plus the time of day, the map and the radio." />
+
+      <TextBlock Text="Characters" Style="{StaticResource SectionHeader}" />
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Fill health" MinWidth="140" Padding="12,5" VerticalAlignment="Center" Command="{Binding HealthCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE95E;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Health" Style="{StaticResource BodyText}" />
+            <TextBlock Text="{Binding HealthText}" Style="{StaticResource CaptionText}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Add armour" MinWidth="140" Padding="12,5" VerticalAlignment="Center" Command="{Binding VestCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE83D;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Body armour" Style="{StaticResource BodyText}" />
+            <TextBlock Text="{Binding VestText}" Style="{StaticResource CaptionText}" />
+            <TextBlock Text="Gives each vest you own full armour. Put it on at a wardrobe in the game." Style="{StaticResource CaptionText}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Max skills" MinWidth="140" Padding="12,5" VerticalAlignment="Center" Command="{Binding SkillsCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE734;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Skills and special meter" Style="{StaticResource BodyText}" />
+            <TextBlock Text="{Binding SkillsText}" Style="{StaticResource CaptionText}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Max fitness" MinWidth="140" Padding="12,5" VerticalAlignment="Center" Command="{Binding FitnessCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE805;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Strength, cardio and focus" Style="{StaticResource BodyText}" />
+            <TextBlock Text="{Binding FitnessText}" Style="{StaticResource CaptionText}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <TextBlock Text="World" Style="{StaticResource SectionHeader}" />
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+            <ComboBox ItemsSource="{Binding Hours}" SelectedItem="{Binding Hour}" ItemStringFormat="00" MinWidth="72"
+                      AutomationProperties.Name="Hour" />
+            <TextBlock Text=":" Style="{StaticResource BodyText}" VerticalAlignment="Center" Margin="6,0" />
+            <ComboBox ItemsSource="{Binding Minutes}" SelectedItem="{Binding Minute}" ItemStringFormat="00" MinWidth="72"
+                      AutomationProperties.Name="Minute" />
+            <Button Content="Set time" MinWidth="100" Padding="12,5" Margin="8,0,0,0" Command="{Binding SetTimeCommand}" />
+          </StackPanel>
+          <TextBlock DockPanel.Dock="Left" Text="&#xE823;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Time of day" Style="{StaticResource BodyText}" />
+            <TextBlock Text="{Binding TimeText}" Style="{StaticResource CaptionText}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Reveal map" MinWidth="140" Padding="12,5" VerticalAlignment="Center" Command="{Binding MapCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE826;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Map" Style="{StaticResource BodyText}" />
+            <TextBlock Text="{Binding MapText}" Style="{StaticResource CaptionText}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Unlock stations" MinWidth="140" Padding="12,5" VerticalAlignment="Center" Command="{Binding RadioCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE8D6;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Radio" Style="{StaticResource BodyText}" />
+            <TextBlock Text="{Binding RadioText}" Style="{StaticResource CaptionText}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Add contacts" MinWidth="140" Padding="12,5" VerticalAlignment="Center" Command="{Binding ContactsCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE77B;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="Phone contacts" Style="{StaticResource BodyText}" />
+            <TextBlock Text="{Binding ContactsText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource SettingRow}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Mark all read" MinWidth="140" Padding="12,5" VerticalAlignment="Center" Command="{Binding NewsCommand}" />
+          <TextBlock DockPanel.Dock="Left" Text="&#xE900;" Style="{StaticResource Icon}" FontSize="20" Margin="4,0,20,0" />
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="News app" Style="{StaticResource BodyText}" />
+            <TextBlock Text="{Binding NewsText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
