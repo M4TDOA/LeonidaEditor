@@ -38,8 +38,6 @@ Install the Xbox app from the Microsoft Store and sign in.
 
 ## FAQ
 
-**Is it free?** Yes, and open source under the GPL-3.0.
-
 **Can I get banned?** Edits are for story mode. Online play is a different system; never take an edited character online. Console and game terms of service apply to you; see [LEGAL.md](../LEGAL.md).
 
 **Does it work on PC (Steam/Epic) saves?** Not yet: this release is for PS5 and Xbox Series X|S saves.

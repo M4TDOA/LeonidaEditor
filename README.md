@@ -30,7 +30,7 @@ Change your money, ammo, cars and more in your GTA VI story save, from your Wind
 - **PS5:** no jailbreak and nothing to install on the console.
 - **Xbox Series X|S** (experimental): works through the Xbox app on your PC.
 
-It's free and open source.
+It's open source.
 
 ## Quick start
 
@@ -122,7 +122,7 @@ Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 Leonida Editor is a modified version and **not the official one**. NotHGM doesn't make, check or support it, so
 please report problems here.
 
-Free software under the [GNU General Public License v3.0](LICENSE), with no warranty. The engine's licence notices
+Licensed under the [GNU General Public License v3.0](LICENSE), with no warranty. The engine's licence notices
 and additional terms ship unchanged in `engine/NOTICE`; see [NOTICE.md](NOTICE.md) and [docs/LEGAL.md](docs/LEGAL.md).
 
 Not made, approved or endorsed by Rockstar Games, Take-Two Interactive, Sony Interactive Entertainment, Microsoft or
