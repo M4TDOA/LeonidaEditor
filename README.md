@@ -122,6 +122,8 @@ Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 Leonida Editor is a modified version and **not the official one**. NotHGM doesn't make, check or support it, so
 please report problems here.
 
+Developed by [M4TDOA](https://github.com/M4TDOA) with [Claude](https://github.com/claude), an AI assistant by Anthropic.
+
 Licensed under the [GNU General Public License v3.0](LICENSE), with no warranty. The engine's licence notices
 and additional terms ship unchanged in `engine/NOTICE`; see [NOTICE.md](NOTICE.md) and [docs/LEGAL.md](docs/LEGAL.md).
 
